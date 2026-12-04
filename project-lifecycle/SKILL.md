@@ -1,7 +1,7 @@
 ---
 name: project-lifecycle
 description: Use when starting a new application or project from scratch (in any language — "nuovo progetto", "creami un'app", "facciamo un sito"), or evaluating one end to end, or when UI/UX for an app is about to be built or redesigned and no direction was picked from several drafts yet, or adding a new platform (iOS, Android, an installable PWA) to an app that already ships — from initial idea through tool/stack and cost decisions, architecture, breaking the work into tickets, implementation, and deploy — with the user steering each phase (when unattended, `autonomous-workflow` conducts it) — not for a single scoped ticket already in flight
-version: 1.17.0
+version: 1.18.0
 ---
 
 # Project Lifecycle
@@ -35,6 +35,8 @@ Which platforms the app runs on (web, installable PWA, native/Expo, store-distri
 - **Native / store apps:** phase 2 states the recurring costs up front per the cost rule — Apple Developer Program (yearly), Google Play (one-off), the cloud build service quota, macOS CI minutes, an optional device cloud — and which devices the user owns for the real-device pass. The build and store path is `deploy-readiness` 2c; where the UI flows run in CI is decided in ticket 0 (`autonomous-workflow` stage 4.5).
 
 ## When the project's GitHub repo is created
+**Creation itself:** prepare the whole first commit locally (scratchpad in a remote session), try `gh api user/repos -f name=<name> -F private=true` once, and on a refusal hand the user the prefilled one-click link `https://github.com/new?owner=<owner>&name=<name>&description=<url-encoded>&visibility=private` plus the Claude GitHub App install link and the repo settings link — they only click, they never type a name (global CLAUDE.md, "New GitHub repo"). Keep working on every phase that does not need the repo while waiting; `add_repo` and push as soon as they confirm. (**Why:** on origami-guide, 2026-12-04, the remote session's integration got a 403 on repo creation and the user asked to always receive a ready-to-press link, as on their previous project.)
+
 Whenever this skill creates the project's repository (or picks up a project whose repo it just created), turn on **Automatically delete head branches** in the same step, before the first ticket branch exists:
 
 ```bash
