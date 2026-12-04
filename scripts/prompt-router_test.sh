@@ -20,7 +20,7 @@ expect() { # expect <new|ui|new+ui|none> <prompt> [env]
 }
 expect new    "voglio creare una nuova app per gestire le spese di casa"
 expect new    "creami un'app per prenotare il padel"
-expect new    "Creami un’app per le ricette"
+expect new    $'Creami un\xe2\x80\x99app per le ricette'
 expect new    "nuovo progetto: un gestionale per palestre"
 expect new    "facciamo un sito per il ristorante di mio zio"
 expect new    "ho un'idea per un gioco da tavolo online"

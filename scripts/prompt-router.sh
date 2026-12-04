@@ -18,7 +18,7 @@ try:
     p = str(json.loads(sys.argv[1]).get("prompt") or "")
 except Exception:
     sys.exit(0)
-t = " " + p.lower().replace("’", "\x27") + " "
+t = " " + p.lower().replace("\u2019", "\x27") + " "
 # Slash commands and pasted tool output are not requests to route.
 if t.strip().startswith("/"):
     sys.exit(0)
