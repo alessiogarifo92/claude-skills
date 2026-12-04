@@ -49,6 +49,10 @@ A request to build a new app/project from scratch, or to evaluate one end to end
 ## Never skip a Design UI/UX phase before development
 No theme/frontend/UI code until the project's design phase has a concrete deliverable (mockup, style guide, or an explicit reference to build against); if build tickets are about to run without one, stop and flag it. The deliverable is grounded in the project's own docs and references, and is visual with **more than one** direction to compare — `design` (`/design`), or the `Artifact` quickstart with intent `design` when that skill is absent — never prose or a single take. Detail, steps and the DamianoGuideSite precedent: `project-lifecycle` phase 3.5 and "Design gap found mid-build".
 
+## Times in messages: the user's local time
+Every clock time written to the user (chat, reports, PR/issue text meant for them, scheduled-task confirmations) is in **Europe/Rome** local time (CET, UTC+1 in winter; CEST, UTC+2 in summer), labelled `ora italiana`, e.g. "08:30 ora italiana". Convert from UTC yourself (`TZ=Europe/Rome date`); never hand over a bare UTC time. When a provider or tool defines a moment in UTC or another zone (a quota reset, a cron), still state it in Italian time, adding the original in brackets only if it helps (e.g. "09:00 ora italiana (00:00 Pacific)"). Cron fields and code keep whatever zone they need (`CRON_TZ=Europe/Rome` when scheduling for the user).
+- **Why:** the Claude apps show message timestamps in each device's zone, but times inside the text are written by the model; mixing UTC and local time across phone and laptop confused the user.
+
 ## Commands handed to the user
 Any command the user is asked to run must use absolute paths, or explicitly state the directory (`cd /path && ...`) and the environment (host shell vs a specific Docker container) to run it in. Never hand over a bare relative path.
 
