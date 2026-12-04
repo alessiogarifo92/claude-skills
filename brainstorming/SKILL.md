@@ -1,7 +1,7 @@
 ---
 name: brainstorming
 description: Use when starting new creative work with fuzzy requirements — a new feature, product idea, app, or UI — before any implementation plan or code exists — including a request for several visual/UI directions to compare (use `design`, per `project-lifecycle` phase 3.5), to surface intent, constraints, and tradeoffs rather than jumping straight to a solution shape
-version: 1.2.1
+version: 1.3.0
 model: opus
 effort: high
 ---
@@ -20,9 +20,10 @@ Before committing to a solution shape, understand the problem shape. This is the
 - NOT for: a scoped bug fix, a one-file change, or anything `direct-execution`'s decision tree already resolves directly
 
 ## Loop
+0. **A whole new app or project?** Stop here and invoke `project-lifecycle` first: it runs this loop as its phase 1, adds the market study, and owns the gates after it. Running this loop alone for a new app skips the study, the stack/cost and design phases.
 1. State the goal in the user's words — the outcome, not the mechanism.
 2. Ask only what's decision-relevant: who uses this, what the failure mode is if it's wrong, what existing code/system this touches, what's explicitly out of scope. Skip questions whose answer wouldn't change the approach.
-3. Surface 2-3 plausible approaches with the real tradeoff of each — not one default dressed up as a menu.
+3. Surface 2-3 plausible approaches with the real tradeoff of each — not one default dressed up as a menu. For a product or app idea, ground them in what already exists (`project-lifecycle`'s "Phase 1 study": existing products, their weak spots, the gap), not memory alone.
 4. Recommend one, state why, and let the user redirect before any plan or code exists.
 5. Hand off: `project-lifecycle` phase 2 (tools/cost) or straight to `docs-and-specs`/implementation once direction is picked.
 

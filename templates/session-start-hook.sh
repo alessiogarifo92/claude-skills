@@ -71,6 +71,11 @@ if [ -n "$dir" ] && ! grep -q 'model-guard.sh' "$HOME/.claude/settings.json" "$p
   echo "model-guard: NOT REGISTERED, so create_session is not checked for the Code-writing rule (code tickets on opus). Before opening any child session pass model explicitly by that rule yourself, and tell the user in visible text to re-paste $dir/templates/cloud-setup-script.sh into the environment's Setup script (claude.ai -> environment settings); locally, merge the create_session PreToolUse entry of $dir/settings.json into ~/.claude/settings.json."
 fi
 
+# 2b''. prompt-router (a new-project or UI/UX prompt is routed to project-lifecycle) is a user-level hook too.
+if [ -n "$dir" ] && ! grep -q 'prompt-router.sh' "$HOME/.claude/settings.json" "$proj_settings" 2>/dev/null; then
+  echo "prompt-router: NOT REGISTERED, so new-project and UI/UX prompts are not routed automatically. Route them yourself: a new app/project -> invoke project-lifecycle before anything else; UI/UX work -> project-lifecycle \"UI/UX work\" (UX research + at least 3 visual drafts before UI code). Tell the user in visible text to re-paste $dir/templates/cloud-setup-script.sh into the environment's Setup script (claude.ai -> environment settings); locally, merge the UserPromptSubmit entry of $dir/settings.json into ~/.claude/settings.json."
+fi
+
 # 2c. Prompt suggestions stay on globally (user setting, never per project): turn them back on if missing or off.
 s="$HOME/.claude/settings.json"
 if [ "$(jq -r '.promptSuggestionEnabled' "$s" 2>/dev/null)" != "true" ]; then
@@ -145,5 +150,5 @@ if [ -n "$slug" ] && command -v gh >/dev/null 2>&1; then
 fi
 
 # 4. Entry points, so the right skill is invoked before the work starts.
-echo "skills entry: new project/app -> project-lifecycle (unattended: autonomous-workflow); a ticket -> product-ownership; before a push -> test-verification."
+echo "skills entry: new project/app -> project-lifecycle FIRST, before any code (unattended: autonomous-workflow); any UI/UX build or redesign -> project-lifecycle \"UI/UX work\" (UX research + 3 drafts); a ticket -> product-ownership; before a push -> test-verification."
 exit 0

@@ -25,6 +25,16 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for f in \"$HOME/.claude/hooks/prompt-router.sh\" /home/user/claude-skills/scripts/prompt-router.sh \"$HOME/claude-skills/scripts/prompt-router.sh\" \"$HOME/.claude-skills-repo/scripts/prompt-router.sh\"; do [ -f \"$f\" ] && exec bash \"$f\"; done; exit 0"
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {

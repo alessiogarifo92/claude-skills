@@ -19,4 +19,5 @@ link "$repo/CLAUDE.md" "$dest/CLAUDE.md"
 link "$repo/scripts/agent-guard.sh" "$dest/hooks/agent-guard.sh"   # agents' PreToolUse hook: no git/GitHub writes
 link "$repo/scripts/careful-guard.sh" "$dest/hooks/careful-guard.sh"   # main session's PreToolUse hook: destructive commands ask
 link "$repo/scripts/model-guard.sh" "$dest/hooks/model-guard.sh"   # main session's PreToolUse hook: code-writing child sessions on opus
+link "$repo/scripts/prompt-router.sh" "$dest/hooks/prompt-router.sh"   # UserPromptSubmit hook: new project / UI work -> project-lifecycle
 echo "Done. settings.json is not touched (merge $repo/settings.json by hand if wanted)."
