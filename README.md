@@ -82,7 +82,7 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `sql-performance` | 1.0.1 | sonnet | high |
 | `subagent-driven-development` | 1.3.0 | main | medium |
 | `test-driven-development` | 1.0.3 | main | medium |
-| `test-verification` | 1.13.1 | sonnet | medium |
+| `test-verification` | 1.14.0 | sonnet | medium |
 | `ticket-interrogation` | 1.4.2 | opus | high |
 | `vue-frontend` | 1.0.4 | main | high |
 | `worktree-manager` | 1.7.0 | haiku | low |
