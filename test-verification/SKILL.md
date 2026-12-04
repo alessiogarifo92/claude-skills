@@ -1,7 +1,7 @@
 ---
 name: test-verification
 description: Use when deciding what to run to verify a code change - choosing the narrowest meaningful set of tests, lint, type checks, or manual smoke checks for backend, frontend, mobile app, database, or API changes - and before claiming any change is done, fixed, or passing
-version: 1.13.1
+version: 1.14.0
 ---
 
 # Test Verification
@@ -58,6 +58,7 @@ When the change has a browser-observable surface, drive a real browser with the 
   - For stacks with no swappable serving layer (Expo/React Native via Expo Go, or any dev server that serves source directly — `expo start`, `npm run dev`), "swap" means stopping the process bound to the standard port and restarting the same command from the worktree directory instead, reusing the same backend/DB env vars. The port and connection endpoint don't change, so a URL the user already has open keeps working.
   - Leave the swap in place through your own walkthrough **and** through the user's manual check that follows it — swap back to the primary checkout only once the user confirms the check is done (see `worktree-manager` / global CLAUDE.md for closing the ticket), never right after your own walkthrough finishes. Finishing your own pass is not "the check is done" — the user's confirmation is.
   - If two tickets are in progress at once, don't run two parallel environments — verify one, get confirmation, then swap the same environment over to the other and verify that one. Same port, same real data, one at a time.
+- **A strict Content-Security-Policy is tested, not assumed.** When the site ships a CSP without `'unsafe-inline'` (`style-src 'self'`, `script-src 'self'`), any inline style written as an attribute (`setAttribute('style', …)`, `style="…"` in a template string, `innerHTML` carrying `style=`) is blocked in production and the element renders unstyled, while dev servers and unit tests without the header show nothing wrong. Set dynamic styles through the CSSOM (`el.style.setProperty('--x', v)`), which CSP allows. Then, under the real headers (the built site served with its `_headers`, or the preview deploy), an e2e test opens the pages and fails on any `Content-Security-Policy` message in the console. Prove that test can fail once: add an inline style on purpose, watch it go red, revert. Also check every directive against WebKit: `upgrade-insecure-requests` broke local HTTP runs in WebKit with `EPROTO`. (**Why:** logic-daily #19, where a coloured tile set through the `style` attribute would have rendered blank only once deployed.)
 - Read the console on every page you touch. A correct-looking render with a red console is not a pass.
 - Know the limit. Playwright proves the page loads, the element exists, the action fires, the state changes, nothing errored. It cannot prove the result looks right, the copy reads well, or the data is plausible. Those belong to the user — they are the reason the handoff below exists, not a gap to paper over.
 
