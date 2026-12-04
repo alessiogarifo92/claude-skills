@@ -40,6 +40,26 @@ if [ -z "$dir" ]; then
     || { echo "claude-skills: NOT INSTALLED (clone failed). Attach it with add_repo and run scripts/install.sh before any work, and say so in visible text."; dir=""; }
 fi
 
+# 1b. Remote-tracking refs. A checkout cloned with `git init` + `git fetch` (cloud containers do this) has no
+#     remote.origin.fetch refspec, so every fetch only writes FETCH_HEAD and origin/main never moves. Then the
+#     skills "behind" check below reads a stale ref, and the platform's Stop hook sees GitHub's squash-merge commits
+#     on main as unsigned local-only commits and asks to rewrite main's history (never do that). Add the default
+#     refspec and fetch once, for the project checkout and the skills clone; a refspec that is already set is kept.
+fix_refspec() {
+  local r="$1"
+  [ -n "$r" ] && git -C "$r" rev-parse --git-dir >/dev/null 2>&1 || return 0
+  git -C "$r" remote get-url origin >/dev/null 2>&1 || return 0
+  [ -z "$(git -C "$r" config --get-all remote.origin.fetch 2>/dev/null)" ] || return 0
+  git -C "$r" config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*' || return 0
+  if t git -C "$r" fetch -q origin 2>/dev/null; then
+    echo "git: $r had no fetch refspec, so origin/* never updated; added the default one and fetched."
+  else
+    echo "git: $r had no fetch refspec; added the default one, but the fetch failed (offline?): run git -C $r fetch origin."
+  fi
+}
+fix_refspec "${CLAUDE_PROJECT_DIR:-}"
+[ "$(cd "${CLAUDE_PROJECT_DIR:-/nonexistent}" 2>/dev/null && pwd -P)" = "$(cd "${dir:-/nonexistent}" 2>/dev/null && pwd -P)" ] || fix_refspec "$dir"
+
 # 2. Update it: fast-forward only, and only when the checkout is clean and has no commits of its own
 #    (main, or a session branch created from it); a branch with unmerged work is reported, not touched.
 if [ -n "$dir" ]; then
