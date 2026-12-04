@@ -24,7 +24,8 @@ Private skills, agents and global rules for Claude Code. Goal: run a project fro
 - `scripts/agent-guard.sh` — PreToolUse hook every agent but `github-ops` carries (linked to `~/.claude/hooks/` by `install.sh`): blocks git and GitHub writes, which belong to the main session. Agent and hook changes apply to sessions started after `install.sh`.
 - `scripts/careful-guard.sh` — PreToolUse hook (Bash) for the main session, registered in each project's committed `.claude/settings.json` (the entry is in the header of `templates/session-start-hook.sh`; this repo carries it), so it is active from the first session in any container with no user step; the same command string is also in `settings.json` and the cloud setup script, and Claude Code runs an identical handler once: force-push, `reset --hard`, recursive deletes outside build/cache/temp dirs, DB wipes and Docker volume removal answer `ask`, which forces a confirmation prompt even in auto mode. `CAREFUL_GUARD_OFF=1` turns it off.
 - `scripts/model-guard.sh` — PreToolUse hook (`mcp__claude-code-remote__create_session`) for the main session, registered at user level by `templates/cloud-setup-script.sh` (locally: the entry in `settings.json`): **denies** opening a child session with no `model`, or with a non-opus model unless the prompt carries the line `SESSIONE SENZA CODICE` (`orchestrating-agents`, Code-writing rule). Fails open without python3; off switch `MODEL_GUARD_OFF=1`; extra code-capable models via `MODEL_GUARD_CODE_MODELS` (regex, default `opus`).
-- Tests (CI runs them all, plus `shellcheck`): `worktree-manager/scripts/worktree_test.sh`, `scripts/agent-guard_test.sh`, `scripts/careful-guard_test.sh`, `scripts/model-guard_test.sh`, `scripts/scripts_test.sh` (install, SessionStart hook, cloud setup, release workflow).
+- `scripts/prompt-router.sh` — UserPromptSubmit hook for the main session, registered at user level by `templates/cloud-setup-script.sh` (locally: the entry in `settings.json`): a prompt that reads as a new app/project (Italian or English) gets a line telling the session to invoke `project-lifecycle` first; a UI/UX build or redesign gets a line pointing to its "UI/UX work" rule (UX research + at least three drafts). Never blocks; prints nothing when nothing matches. Off switch `PROMPT_ROUTER_OFF=1`.
+- Tests (CI runs them all, plus `shellcheck`): `worktree-manager/scripts/worktree_test.sh`, `scripts/agent-guard_test.sh`, `scripts/careful-guard_test.sh`, `scripts/model-guard_test.sh`, `scripts/prompt-router_test.sh`, `scripts/scripts_test.sh` (install, SessionStart hook, cloud setup, release workflow).
 - `scripts/validate.py` — consistency check (CI runs it); `scripts/install.sh` — link into `~/.claude`; `scripts/install-design-skills.sh` — link the external design skills (`impeccable`, a subset of Emil Kowalski's) at pinned commits.
 - `CHANGELOG.md` — one line per skill change, same commit as the change.
 
@@ -51,8 +52,8 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 |---|---|---|---|
 | `api-design` | 1.0.2 | sonnet | high |
 | `architecture-review` | 1.1.1 | opus | high |
-| `autonomous-workflow` | 1.14.1 | main | high |
-| `brainstorming` | 1.2.1 | opus | high |
+| `autonomous-workflow` | 1.14.2 | main | high |
+| `brainstorming` | 1.3.0 | opus | high |
 | `brand-strategist` | 1.1.2 | opus | medium |
 | `cross-verification` | 1.1.5 | opus | high |
 | `database-design` | 1.2.0 | opus | high |
@@ -72,7 +73,7 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `principal-engineering-core` | 1.2.0 | opus | high |
 | `product-marketing-strategist` | 1.1.1 | opus | medium |
 | `product-ownership` | 1.27.0 | sonnet | medium |
-| `project-lifecycle` | 1.16.0 | main | high |
+| `project-lifecycle` | 1.17.0 | main | high |
 | `python-backend` | 1.0.3 | main | high |
 | `receiving-code-review` | 1.1.0 | opus | medium |
 | `refactoring-strategy` | 1.0.1 | sonnet | high |
