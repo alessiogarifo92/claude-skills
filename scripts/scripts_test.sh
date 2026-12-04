@@ -54,6 +54,19 @@ rm -f "$HH/.claude/settings.json"
 P="$TMP/proj"; mkdir -p "$P/.claude" && cp "$ROOT/.claude/settings.json" "$P/.claude/settings.json"
 check "hook is silent about careful-guard when the project settings register it" bash -c "! grep -q 'careful-guard' <<<\"\$(HOME='$HH' SKILLS_REPO_DIR='$C' CLAUDE_PROJECT_DIR='$P' HOOK_TIMEOUT=2 DESIGN_SKILLS_DIR='$TMP/design' bash '$ROOT/templates/session-start-hook.sh' 2>/dev/null)\""
 
+# 1b: a checkout with no fetch refspec (cloud `git init` + `git fetch`) gets the default one, origin/main moves
+R="$TMP/norefspec"; git init -q -b main "$R" && git -C "$R" remote add origin "$O" && git -C "$R" config --unset-all remote.origin.fetch
+git -C "$R" fetch -q origin main && gitc -C "$R" reset -q --hard FETCH_HEAD
+out="$(HOME="$HH" SKILLS_REPO_DIR="$C" CLAUDE_PROJECT_DIR="$R" HOOK_TIMEOUT=2 DESIGN_SKILLS_DIR="$TMP/design" bash "$ROOT/templates/session-start-hook.sh" 2>/dev/null)"
+check "hook adds the missing fetch refspec" test "$(git -C "$R" config --get remote.origin.fetch)" = "+refs/heads/*:refs/remotes/origin/*"
+check "hook fetches so origin/main tracks the remote" test "$(git -C "$R" rev-parse origin/main)" = "$(git -C "$O" rev-parse main)"
+check "hook says it fixed the refspec" grep -q "^git: $R had no fetch refspec" <<<"$out"
+git -C "$R" config remote.origin.fetch '+refs/heads/main:refs/remotes/origin/main'
+out="$(HOME="$HH" SKILLS_REPO_DIR="$C" CLAUDE_PROJECT_DIR="$R" HOOK_TIMEOUT=2 DESIGN_SKILLS_DIR="$TMP/design" bash "$ROOT/templates/session-start-hook.sh" 2>/dev/null)"
+check "hook keeps a refspec that is already set" test "$(git -C "$R" config --get remote.origin.fetch)" = "+refs/heads/main:refs/remotes/origin/main"
+check "hook is silent about the refspec once set" bash -c "! grep -q '^git: ' <<<\"\$1\"" _ "$out"
+check "hook leaves a non-git project dir alone" bash -c "! grep -q '^git: ' <<<\"\$(HOME='$HH' SKILLS_REPO_DIR='$C' CLAUDE_PROJECT_DIR='$TMP/noproject' HOOK_TIMEOUT=2 DESIGN_SKILLS_DIR='$TMP/design' bash '$ROOT/templates/session-start-hook.sh' 2>/dev/null)\""
+
 # session env (2d): auto-compact window + usage-limit watchdog written at user level, existing values kept, idempotent
 cp "$ROOT/templates/lean-context.json" "$C/templates/lean-context.json"  # the working copy, committed or not
 EH="$TMP/envhome"; mkdir -p "$EH/.claude"; echo '{"env":{"KEEP":"me","CLAUDE_CODE_RETRY_WATCHDOG":"0"}}' > "$EH/.claude/settings.json"
