@@ -73,7 +73,7 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `principal-engineering-core` | 1.2.0 | opus | high |
 | `product-marketing-strategist` | 1.1.1 | opus | medium |
 | `product-ownership` | 1.27.0 | sonnet | medium |
-| `project-lifecycle` | 1.17.0 | main | high |
+| `project-lifecycle` | 1.18.0 | main | high |
 | `python-backend` | 1.0.3 | main | high |
 | `receiving-code-review` | 1.1.0 | opus | medium |
 | `refactoring-strategy` | 1.0.1 | sonnet | high |
