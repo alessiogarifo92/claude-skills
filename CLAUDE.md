@@ -59,6 +59,10 @@ Any command the user is asked to run must use absolute paths, or explicitly stat
 ## Hand the user the direct link for every manual step
 Whenever a step is left to the user — deleting a branch by hand, installing a new APK/build, a release, a setting or approval in GitHub or any other app — always share the direct link to the exact place (branch row, release page, APK download, settings page, PR, run), so they never have to search for it. Releases: the release page plus the direct asset link (`https://github.com/<owner>/<repo>/releases/download/<tag>/<file>`); branches: `https://github.com/<owner>/<repo>/branches/all?query=<branch>`. A step with no link in the message is not handed over yet. The same applies to the final report of a ticket or release, not only to the moment a step is asked.
 
+## A deploy must be visible at once: no stale cached assets
+Every web deploy (static site, SPA, PWA) must make a user see the new version on the next load, never a copy the browser or CDN cached from before. Assets get a per-deploy fingerprint: hashed file names from the bundler (Vite, Next) or, for hand-written sites, `?v=<short sha>` added to every CSS/JS reference by the deploy workflow, with a check that fails the deploy if a reference was missed; the HTML entry is revalidated (`no-cache`), and a service worker's cache name changes per build. After a deploy, tell the user when it finished (ora italiana) and how to see it. Detail and the per-host specifics: `deploy-readiness`, step 2d.
+- **Why:** portfolio #2, 8 Dec 2026: the deploy succeeded, but GitHub Pages serves `max-age=600` and the page loaded an unversioned `content.js`, so the user's phone kept showing the removed projects.
+
 ## Announce agent model/effort
 Every time the Agent tool is used (any subagent_type — built-in or custom), state in visible text which model it runs on (its frontmatter `model:` field, or the `model` override passed to the call) and its effort/reasoning level if one applies. Announce this at launch time, not only after the result comes back — a one-line note is enough (e.g. "Lancio `github-ops` (modello haiku).").
 
