@@ -12,6 +12,11 @@ Regole di bump:
 Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
+## 2026-12-08
+
+- deploy-readiness 1.7.0 — nuovo step 2d "Fresh assets on every deploy": ogni deploy web deve essere visibile al caricamento successivo. Asset con impronta per deploy (nomi con hash del bundler, oppure `?v=<sha corto>` aggiunto dal workflow di deploy ai riferimenti CSS/JS dell'HTML pubblicato, con un controllo che fa fallire il deploy se ne manca uno), HTML e `sw.js` serviti `no-cache`, nome della cache del service worker legato alla build; dettagli per GitHub Pages (`max-age=600`, nessun header configurabile), Cloudflare/Netlify (`_headers`) e Vercel (`vercel.json`). Nuova riga in "Common mistakes".
+- `CLAUDE.md` globale: nuova sezione "A deploy must be visible at once: no stale cached assets", su richiesta dell'utente. Emerso su portfolio #2: il deploy era riuscito ma il telefono mostrava ancora i progetti rimossi, perché `content.js` senza versione restava nella cache di GitHub Pages; corretto in portfolio #3.
+
 ## 2026-12-04
 
 - test-verification 1.14.0 — "Browser checks": una CSP rigida (senza `'unsafe-inline'`) blocca in produzione ogni stile in linea scritto come attributo, mentre il dev server e i test unitari senza header non mostrano nulla. La regola: stili dinamici via CSSOM (`el.style.setProperty`), un e2e sotto gli header reali che fallisce su ogni messaggio CSP in console, provato una volta con uno stile in linea messo apposta, e ogni direttiva verificata anche su WebKit (`upgrade-insecure-requests` dava `EPROTO`). Emerso su logic-daily #19.
