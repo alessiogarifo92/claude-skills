@@ -12,6 +12,10 @@ Regole di bump:
 Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
+## 2026-12-09
+
+- Global `CLAUDE.md`: new section "English for app names and everything written to tools", at the user's request. App names, repo slugs, tickets, PRs, commits, branches, code, project docs, Notion pages, artifacts and other tool content are written in English; chat with the user stays Italian; app UI copy may follow the audience's language.
+
 ## 2026-12-08
 
 - deploy-readiness 1.7.0 — nuovo step 2d "Fresh assets on every deploy": ogni deploy web deve essere visibile al caricamento successivo. Asset con impronta per deploy (nomi con hash del bundler, oppure `?v=<sha corto>` aggiunto dal workflow di deploy ai riferimenti CSS/JS dell'HTML pubblicato, con un controllo che fa fallire il deploy se ne manca uno), HTML e `sw.js` serviti `no-cache`, nome della cache del service worker legato alla build; dettagli per GitHub Pages (`max-age=600`, nessun header configurabile), Cloudflare/Netlify (`_headers`) e Vercel (`vercel.json`). Nuova riga in "Common mistakes".
