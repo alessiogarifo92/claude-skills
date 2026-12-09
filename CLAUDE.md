@@ -53,6 +53,14 @@ No theme/frontend/UI code until the project's design phase has a concrete delive
 Every clock time written to the user (chat, reports, PR/issue text meant for them, scheduled-task confirmations) is in **Europe/Rome** local time (CET, UTC+1 in winter; CEST, UTC+2 in summer), labelled `ora italiana`, e.g. "08:30 ora italiana". Convert from UTC yourself (`TZ=Europe/Rome date`); never hand over a bare UTC time. When a provider or tool defines a moment in UTC or another zone (a quota reset, a cron), still state it in Italian time, adding the original in brackets only if it helps (e.g. "09:00 ora italiana (00:00 Pacific)"). Cron fields and code keep whatever zone they need (`CRON_TZ=Europe/Rome` when scheduling for the user).
 - **Why:** the Claude apps show message timestamps in each device's zone, but times inside the text are written by the model; mixing UTC and local time across phone and laptop confused the user.
 
+## English for app names and everything written to tools
+Chat with the user stays in Italian; everything written into a tool is in **English**.
+- **App/product names**: every new app or project gets an English name (and an English repo slug). Check store/web for an app with the same name before proposing it (`brand-strategist`).
+- **GitHub**: repo names and descriptions, tickets (title, body, comments, labels, milestones), PRs and reviews, commit messages, branch names, release notes, code, code comments, and project docs (`CLAUDE.md`, `README.md`, `docs/`).
+- **Other tools**: Notion pages, artifacts, Figma files, docs, store listings and any other external tool, unless the content is the app's own user-facing copy in a language the user chose for that audience (e.g. Italian UI strings).
+- Clock times in English text still use Europe/Rome, labelled "Italian time" instead of `ora italiana`.
+- **Why:** asked by the user on 2026-12-09 (BillNest), when the phase-1 Notion page and first commit had been written in Italian.
+
 ## Commands handed to the user
 Any command the user is asked to run must use absolute paths, or explicitly state the directory (`cd /path && ...`) and the environment (host shell vs a specific Docker container) to run it in. Never hand over a bare relative path.
 
