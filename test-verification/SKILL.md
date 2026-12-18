@@ -1,7 +1,7 @@
 ---
 name: test-verification
 description: Use when deciding what to run to verify a code change - choosing the narrowest meaningful set of tests, lint, type checks, or manual smoke checks for backend, frontend, mobile app, database, or API changes - and before claiming any change is done, fixed, or passing
-version: 1.14.0
+version: 1.14.1
 ---
 
 # Test Verification
@@ -73,6 +73,7 @@ Playwright proves the UI works; this pass catches what makes it look generated o
 | `mobile-native` | the web UI is used on phones | 100vh bug, inputs zooming the page, sticky hover, tap highlight, content under the notch |
 | `animate-expo` | Expo / React Native motion | JS-thread animations, gesture hand-off, haptics |
 
+- A new screen, a redesign or a "make it nicer" request also gets the `design-critic` agent (opus, read-only) on the running app: screenshots at 390 and 1440 px, the detector, a score against `project-lifecycle/anti-generic-checklist.md` and `DESIGN.md`, at most 10 ranked fixes, at most 2 rounds (`orchestrating-agents`, "Visible UI tickets").
 - Fix what the pass finds inside the ticket's scope; anything wider (a token change, a redesign) goes back to the user as a proposal, never silently into this ticket — `DESIGN.md` was a phase-3.5 decision.
 - List what was run and what was fixed in the `## Test info` comment, so the user's check starts from a cleaner page and knows what was already looked at.
 - If the skills are missing (`ls ~/.claude/skills/impeccable`), run `scripts/install-design-skills.sh` from the skills clone; if it cannot fetch (offline), say so in the handoff and skip the pass visibly — never report it as run.
