@@ -1,7 +1,7 @@
 ---
 name: orchestrating-agents
 description: Use when dispatching any subagent or coordinating multi-phase work (research → plan → implement → verify → deploy) — covers picking the model for the task, writing the dispatch brief, and verifying each agent's report before the next phase.
-version: 2.12.0
+version: 2.13.0
 ---
 
 # Orchestrating Agents
@@ -85,7 +85,7 @@ Everything else — project conventions, user rules from the global CLAUDE.md, c
 - Delegating a test run that touches a shared DB? Restate the no-destructive-reset constraint.
 - Delegating an implementation? Restate the test-coverage expectation (unit tests for changed logic, error paths included).
 
-**Visible UI tickets.** When the change alters what the user sees, the brief tells the implementer to read the project's `DESIGN.md` and impeccable's `reference/craft-floor.md` before writing, to run `impeccable detect` on the changed files and on the running URL, to return desktop and mobile screenshots as EVIDENCE, and never to certify the look itself: its job ends at "built to `DESIGN.md`, detector output attached". The orchestrator then dispatches `design-critic` (opus) for a new screen, a redesign or a "make it nicer" request, at most 2 rounds, and sends its ranked fixes back to the implementer; a small tweak gets the detector only. The rubric both use is `project-lifecycle/anti-generic-checklist.md`.
+**Visible UI tickets.** When the change alters what the user sees, the brief tells the implementer to read the project's `DESIGN.md` and impeccable's `reference/craft-floor.md` before writing, to run `impeccable detect` on the changed files and on the running URL, to return desktop and mobile screenshots as EVIDENCE, and never to certify the look itself: its job ends at "built to `DESIGN.md`, detector output attached". The orchestrator then dispatches `design-critic` (opus) for a new screen, a redesign or a "make it nicer" request, at most 2 rounds, and sends its ranked fixes back to the implementer; a small tweak gets the detector only. The rubric both use is `project-lifecycle/anti-generic-checklist.md`. The orchestrator never merges such a ticket before the user has been shown the screenshots (or an artifact) of the built result, and a new visible element is mocked up and confirmed before the implementer is dispatched (`project-lifecycle`, preview rule).
 
 A brief that says "follow our conventions" delegates a lookup the agent may not be able to perform. The failure is silent: plausible work that ignores a rule, surfacing only at your verification gate — or after merge.
 

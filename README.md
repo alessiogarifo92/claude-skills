@@ -69,11 +69,11 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `laravel-architecture` | 1.3.3 | main | high |
 | `market-analyst` | 1.0.3 | sonnet | medium |
 | `multi-agent-brainstorm` | 1.4.0 | main | high |
-| `orchestrating-agents` | 2.12.0 | main | high |
+| `orchestrating-agents` | 2.13.0 | main | high |
 | `principal-engineering-core` | 1.2.0 | opus | high |
 | `product-marketing-strategist` | 1.1.1 | opus | medium |
-| `product-ownership` | 1.27.0 | sonnet | medium |
-| `project-lifecycle` | 1.19.0 | main | high |
+| `product-ownership` | 1.28.0 | sonnet | medium |
+| `project-lifecycle` | 1.20.0 | main | high |
 | `python-backend` | 1.0.3 | main | high |
 | `receiving-code-review` | 1.1.0 | opus | medium |
 | `refactoring-strategy` | 1.0.1 | sonnet | high |

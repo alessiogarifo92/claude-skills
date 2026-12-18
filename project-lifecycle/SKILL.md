@@ -1,7 +1,7 @@
 ---
 name: project-lifecycle
 description: Use when starting a new application or project from scratch (in any language — "nuovo progetto", "creami un'app", "facciamo un sito"), or evaluating one end to end, or when UI/UX for an app is about to be built or redesigned and no direction was picked from several drafts yet, or adding a new platform (iOS, Android, an installable PWA) to an app that already ships — from initial idea through tool/stack and cost decisions, architecture, breaking the work into tickets, implementation, and deploy — with the user steering each phase (when unattended, `autonomous-workflow` conducts it) — not for a single scoped ticket already in flight
-version: 1.19.0
+version: 1.20.0
 ---
 
 # Project Lifecycle
@@ -60,6 +60,7 @@ Before the user picks a direction, research the market the idea lands in; never 
 ## UI/UX work — the same rule outside a new project
 Any request to build, redesign or "improve" a UI surface (a new screen, a redesign, "rendila più accattivante", a landing page), in a new project or a running one, runs the phase-3.5 cycle below scoped to that surface: **UX research first, then at least three rough visual drafts, then the user's pick, then code.** It is not skipped because the request sounded small or because one direction seems obvious.
 - **Exempt:** a bug fix or a tweak inside a direction already recorded in the project's `DESIGN.md` (or equivalent), when the user did not ask to rethink the look. Say in one line that it is exempt and why; a request to make the UI better, more attractive or more intuitive is never exempt.
+- **Preview rule, always.** Even when exempt or small, a new visible element, state or layout change (a badge, a sticker, a moved control, a changed card) is shown as a mockup of that exact change (artifact or screenshots, before/after, phone width, with and without the new state) and confirmed **before** the implementer starts; an option described only in words never counts as the user's pick. Then the built result's screenshots are shown **before merge/publish** (`product-ownership` manual gate). A change spanning several screens states how many it touches and is never presented as a small ticket.
 - In a running project the drafts respect the existing brand/tokens (step 2's third row) unless the user asked to change them; the variation is then layout, hierarchy and density.
 
 ## Phase 3.5 in detail — producing options the user can actually choose between
