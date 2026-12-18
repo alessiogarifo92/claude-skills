@@ -1,7 +1,7 @@
 ---
 name: product-ownership
 description: Use when publishing or creating a GitHub issue/ticket whose content is already settled (if its own design decisions are still open, `ticket-interrogation` runs first and hands back the title and body), researching external sources needed to write one, deciding whether something is a bug/research/implementation ticket, starting or finishing implementation work on a ticket, about to push or merge a completed change, or cleaning up branches after a PR merges or a commit supersedes it
-version: 1.27.0
+version: 1.28.0
 ---
 
 # Product Ownership
@@ -127,6 +127,8 @@ If the change has no browser-observable surface, say so explicitly and tell the 
 When both hold and the user has asked for the merge, proceed without waiting. The wait is not dropped, it is converted: the "how to verify" becomes mandatory and goes **in writing on the ticket** (the closing comment), not just in chat, so it survives the session and is there when the user next pulls.
 
 When either condition fails, the stop-and-wait applies before merge/push exactly as it does for a browser change. CI config, database migrations, deploy scripts and infrastructure-as-code all have no browser surface and all stay inside the gate — a CI config is in fact verifiable *on the PR branch*, which is better evidence than a human's confirmation, so verify it there rather than skipping.
+
+**Visible UI change: show it, never only describe it.** When the diff changes what the user sees, step 2's handoff carries the screenshots themselves (`SendUserFile`, phone width, desktop when relevant, with and without the new state) or an HTML artifact, sent **before** the merge question, and says how many screens changed. A standing autonomy instruction ("merge when green", "tell me when it is live") does not cover a visible UI change: the user sees it first. Before the build, a new element or layout change needs its mockup confirmed (`project-lifecycle` "UI/UX work", preview rule). (**Why:** my-home-library #37, 18 Dec 2026: merged and deployed with the user never shown the built screens.)
 
 ### Dependent tickets, parallel tickets and unattended runs
 The gate stays per ticket by default; these rules keep it from freezing an autonomous run:
