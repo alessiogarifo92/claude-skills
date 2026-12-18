@@ -52,8 +52,8 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 |---|---|---|---|
 | `api-design` | 1.0.2 | sonnet | high |
 | `architecture-review` | 1.1.1 | opus | high |
-| `autonomous-workflow` | 1.14.2 | main | high |
-| `brainstorming` | 1.3.0 | opus | high |
+| `autonomous-workflow` | 1.14.3 | main | high |
+| `brainstorming` | 1.3.1 | opus | high |
 | `brand-strategist` | 1.1.2 | opus | medium |
 | `cross-verification` | 1.1.5 | opus | high |
 | `database-design` | 1.2.0 | opus | high |
