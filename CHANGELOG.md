@@ -13,6 +13,7 @@ Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
 ## 2026-12-22
+- Models are named by family, never by version, at the user's request: global `CLAUDE.md` new section; orchestrating-agents 2.14.0 and `scripts/model-guard.sh` say `opus`/`sonnet`; `scripts/validate.py` fails on a versioned id.
 - Global `CLAUDE.md`: new section "Web search and scraping: fall back to Tavily when Firecrawl fails", at the user's request (Firecrawl out of credits).
 - worktree-manager 1.7.1 — `worktree.sh` no longer pipes into `grep -q` under `pipefail`: an early grep exit could fail the pipeline and make `cleanup` treat a registered worktree as an orphan.
 - orchestrating-agents 2.13.1 and `scripts/model-guard.sh`: model ids updated to 5.6.

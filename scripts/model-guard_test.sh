@@ -30,5 +30,5 @@ expect pass "custom code models"               $T claude-fable-5-2   "x" "MODEL_
 got="$(printf 'not json' | bash "$G")"
 if [ -z "$got" ]; then echo "ok   - pass <- unreadable input fails open"; else echo "FAIL - unreadable input: $got"; FAIL=1; fi
 reason="$(python3 -c 'import json; print(json.dumps({"tool_name":"mcp__claude-code-remote__create_session","tool_input":{"model":"claude-sonnet-5-6","prompt":"x"}}))' | bash "$G")"
-if grep -q 'claude-opus-5-6' <<<"$reason" && grep -q 'SESSIONE SENZA CODICE' <<<"$reason"; then echo "ok   - deny reason names the fix"; else echo "FAIL - deny reason: $reason"; FAIL=1; fi
+if grep -q 'model `opus`' <<<"$reason" && grep -q 'SESSIONE SENZA CODICE' <<<"$reason"; then echo "ok   - deny reason names the fix"; else echo "FAIL - deny reason: $reason"; FAIL=1; fi
 [ $FAIL -eq 0 ] && echo "all passed" || { echo "SOME FAILED"; exit 1; }
