@@ -69,7 +69,7 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `laravel-architecture` | 1.3.3 | main | high |
 | `market-analyst` | 1.0.3 | sonnet | medium |
 | `multi-agent-brainstorm` | 1.4.0 | main | high |
-| `orchestrating-agents` | 2.13.0 | main | high |
+| `orchestrating-agents` | 2.13.1 | main | high |
 | `principal-engineering-core` | 1.2.0 | opus | high |
 | `product-marketing-strategist` | 1.1.1 | opus | medium |
 | `product-ownership` | 1.28.0 | sonnet | medium |
@@ -85,7 +85,7 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `test-verification` | 1.14.1 | sonnet | medium |
 | `ticket-interrogation` | 1.4.2 | opus | high |
 | `vue-frontend` | 1.0.4 | main | high |
-| `worktree-manager` | 1.7.0 | haiku | low |
+| `worktree-manager` | 1.7.1 | haiku | low |
 | `writing-plans` | 1.2.0 | opus | high |
 | `writing-skills` | 1.6.0 | opus | medium |
 

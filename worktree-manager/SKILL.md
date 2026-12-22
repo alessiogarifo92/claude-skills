@@ -1,7 +1,7 @@
 ---
 name: worktree-manager
 description: Use when actual code work (not research/drafting) is about to start on a GitHub issue in any repo, when checking which worktrees/sessions are active, or after a branch merges — creates/lists/cleans per-ticket git worktrees so parallel Claude Code sessions never write to the same branch. Same convention across every project.
-version: 1.7.0
+version: 1.7.1
 ---
 
 **Run on:** haiku · effort low — mechanical script wrapper; `github-ops` can run it.

@@ -148,7 +148,7 @@ cmd_list() {
   local d
   for d in "$WT_DIR"/*/; do
     [[ -d "$d" ]] || continue
-    registered_paths | grep -qxF "${d%/}" \
+    grep -qxF "${d%/}" <<<"$(registered_paths)" \
       || printf '%-28s %s\n' "$(basename "$d")" "ORPHAN (not a registered worktree — run cleanup)"
   done
 }
@@ -190,7 +190,7 @@ cmd_cleanup() {
   local d
   for d in "$WT_DIR"/*/; do
     [[ -d "$d" ]] || continue
-    registered_paths | grep -qxF "${d%/}" && continue
+    grep -qxF "${d%/}" <<<"$(registered_paths)" && continue
     echo "removing orphan directory ${d%/}"
     # Keep going on failure (e.g. root-owned files left behind by Docker builds).
     run rm -rf "${d%/}" \
@@ -203,7 +203,7 @@ cmd_cleanup() {
   # that is_branch_merged() exists to cover.
   while read -r branch; do
     [[ -n "$branch" ]] || continue
-    git -C "$ROOT" worktree list --porcelain | grep -qx "branch refs/heads/$branch" && continue
+    grep -qx "branch refs/heads/$branch" <<<"$(git -C "$ROOT" worktree list --porcelain)" && continue
     is_branch_merged "$branch" || continue
     echo "deleting merged branch $branch"
     delete_branch_if_merged "$branch"

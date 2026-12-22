@@ -33,15 +33,15 @@ def deny(reason):
     sys.exit(0)
 if not model:
     deny("pass `model` explicitly: without it the child inherits the model of this session. "
-         "claude-opus-5-5 if the ticket will edit any source or test code (feature, mechanic, fix, refactor, "
-         "a stage that touches scripts/src; when unsure, opus); claude-sonnet-5-5 only for code-free work, with the "
+         "claude-opus-5-6 if the ticket will edit any source or test code (feature, mechanic, fix, refactor, "
+         "a stage that touches scripts/src; when unsure, opus); claude-sonnet-5-6 only for code-free work, with the "
          "line \"SESSIONE SENZA CODICE\" in the prompt (orchestrating-agents, Code-writing rule).")
 if re.search(code_models, model, re.I):
     sys.exit(0)
 if "SESSIONE SENZA CODICE" in prompt.upper():
     sys.exit(0)
 deny("model %s may not write code, and the prompt does not declare the session code-free. If the ticket edits any "
-     "source or test code, re-issue with model claude-opus-5-5 (at most 2 opus code sessions at once). If it truly "
+     "source or test code, re-issue with model claude-opus-5-6 (at most 2 opus code sessions at once). If it truly "
      "writes no code (coordination, research, playtest, docs, pure data, PR to green by re-run/merge only), add to "
      "the prompt the line: \"SESSIONE SENZA CODICE: non modificare codice sorgente o test; se serve, delega a "
      "implementer (opus) o fermati e avvisa il manager.\" (orchestrating-agents, Code-writing rule)" % model)
