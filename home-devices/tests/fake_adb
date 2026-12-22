@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Stand-in for adb with a few devices, kept in $FAKE_ADB (JSON). Used by the tests and for demos."""
+import json, os, re, sys
+path = os.environ["FAKE_ADB"]
+db = json.load(open(path))
+a = sys.argv[1:]
+db.setdefault("calls", []).append(a)
+def end(text="", code=0):
+    json.dump(db, open(path, "w")); print(text); sys.exit(code)
+if a[0] == "devices":
+    end("List of devices attached\n" + "\n".join(f"{s}\tdevice" for s in db["online"]))
+if a[0] == "pair":
+    dev = next((d for d in db["devices"].values() if d["ip"] + ":" + str(d.get("pair_port")) == a[1] and d["code"] == a[2]), None)
+    if not dev: end("Failed: Unable to start pairing client.", 1)
+    dev["paired"] = True; end(f"Successfully paired to {a[1]} [guid=adb-X]")
+if a[0] == "connect":
+    dev = db["devices"].get(a[1])
+    if not dev or not dev["paired"]: end(f"failed to connect to {a[1]}")   # exit code 0, like the real one
+    if a[1] not in db["online"]: db["online"].append(a[1])
+    end(f"connected to {a[1]}")
+if a[0] == "disconnect":
+    if a[1] in db["online"]: db["online"].remove(a[1]); end(f"disconnected {a[1]}")
+    end(f"error: no such device '{a[1]}'", 1)
+serial, rest = a[1], a[2:]
+if serial not in db["online"]: end(f"adb: device '{serial}' not found", 1)
+d = db["devices"][serial]
+if rest[0] == "reboot": db["online"].remove(serial); end()
+cmd = rest[1]
+disk = f"/dev/block/dm-1 {d['disk'][0]} {d['disk'][0] - d['disk'][1]} {d['disk'][1]} 60% /data"
+off = "\n".join("package:" + p for p in d["off"])
+mine = "\n".join("package:" + p for p in d["apps"])
+if "@@model" in cmd:
+    end(f"@@model\n{d['model']}\n@@android\n{d['android']}\n@@mem\nMemTotal: {d['mem'][0]} kB\nMemAvailable: {d['mem'][1]} kB\n@@disk\n{disk}\n@@uptime\n{d['up'] * 86400}.10 99.0\n@@battery\n{d['battery']}\n@@apps\n{mine}\n@@off\n{off}\n@@anim\n{d['anim']}")
+if cmd == "getprop ro.product.model": end(d["model"])
+if cmd.startswith("df -k"): end(disk)
+if cmd.startswith("pm trim-caches"): d["disk"][1] += d["cache"]; d["cache"] = 0; end()
+if cmd == "pm list packages -3": end(mine)
+if cmd == "pm list packages -d": end(off)
+if cmd.startswith("dumpsys usagestats"): end("\n".join(f'package={p} totalTimeUsed="1:00" lastTimeUsed="{t}"' for p, t in d["used"]))
+if m := re.match(r"pm disable-user --user 0 (\S+)$", cmd):
+    if m[1] in d.get("stubborn", []): end("Shell cannot change component state for null")
+    d["off"].append(m[1]); end()
+if m := re.match(r"pm enable (\S+)$", cmd): d["off"].remove(m[1]); end()
+if cmd.startswith("settings put"): d["anim"] = cmd.split()[-1]; end()
+if cmd.startswith("settings get"): end(d["anim"])
+if cmd.startswith("dumpsys meminfo"): end("Total PSS by process:\n    412,003K: com.crunchyroll.crunchyroid (pid 9120)\n    180,220K: com.google.android.tvlauncher (pid 2210)")
+if cmd.startswith("df -h"): end("/data 4.0G 3.6G 0.4G 90%\nApp Size: 1.2G  Cache Size: 640M (com.crunchyroll.crunchyroid 410M)")
+end()

@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""The only tool Claude gets. It reads freely, and can only *propose* changes."""
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from casa import actions, adb, devices, proposals, store  # noqa: E402
+
+READS = {
+    "memory": "dumpsys meminfo | grep -A 25 'Total PSS by process'",
+    "cpu": "top -b -n 1 | head -25",
+    "storage": "df -h /data; dumpsys diskstats | head -40 | cut -c1-3000",
+    "battery": "dumpsys battery",
+    "network": "dumpsys wifi | grep -E 'mWifiInfo|RSSI' | head -5 | cut -c1-400; ping -c 3 -W 2 1.1.1.1 | tail -2",
+    "errors": "logcat -d -t 400 *:E | tail -60 | cut -c1-240",
+}
+USAGE = f"""devctl list                                  devices, ids, last check
+devctl scan ID                               full health check
+devctl apps ID                               user apps, days since last use, protected or not
+devctl read ID {{{'|'.join(READS)}}}   live details
+devctl history                               changes already made
+devctl propose ID ACTION [PACKAGE] -- WHY    suggest a change (WHY in Italian, one sentence)
+ACTION: {', '.join(actions.ACTIONS)}"""
+
+
+def main(argv):
+    if not argv:
+        return USAGE
+    cmd, args = argv[0], argv[1:]
+    if cmd == "list" and not args:
+        return [{k: d[k] for k in ("id", "name", "kind", "model", "host", "scan")} for d in devices.all_devices()]
+    if cmd == "history" and not args:
+        return store.history()
+    if cmd == "scan" and len(args) == 1:
+        return devices.scan(args[0])
+    if cmd == "apps" and len(args) == 1:
+        return actions.apps(devices.connect(args[0]))
+    if cmd == "read" and len(args) == 2 and args[1] in READS:
+        return adb.shell(devices.connect(args[0])["serial"], READS[args[1]], timeout=60)
+    if cmd == "propose" and "--" in args:
+        cut = args.index("--")
+        head, why = args[:cut], " ".join(args[cut + 1:]).strip()
+        if len(head) in (2, 3) and why:
+            proposals.create(head[0], head[1], head[2] if len(head) == 3 else None, why)
+            return "Proposed. The user sees a card with an Esegui button; nothing has been changed yet."
+    return USAGE
+
+
+if __name__ == "__main__":
+    try:
+        out = main(sys.argv[1:])
+    except adb.AdbError as e:
+        sys.exit(f"error: {e}")
+    print(out if isinstance(out, str) else json.dumps(out, ensure_ascii=False))

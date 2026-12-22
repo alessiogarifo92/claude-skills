@@ -1,7 +1,7 @@
 ---
 name: device-health
 description: Use when the user asks to check, diagnose, speed up, clean or optimize their own devices - Samsung phone SM-S911B, Samsung tablet SM-X230 and Xiaomi TV over adb, or the Windows PC - or says one of them is slow.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Device health check and optimization
@@ -13,6 +13,10 @@ version: 1.1.0
 Devices: phone (Galaxy S23, SM-S911B, Android 17, 7 GB RAM), tablet (Samsung SM-X230, Android 16, 5.7 GB RAM), TV (Xiaomi MiTV-MZTU0, Android 14 / Google TV, 1.8 GB RAM, 4 GB storage), Windows 11 PC.
 Another session may already be working on the TV: if the user says so, do not touch it.
 Reply to the user in Italian. Run diagnostics first, report, then optimize. Ask before anything not reversible.
+
+## The Casa app does the routine part
+
+`home-devices/` in this repo is a small app on the phone (icon "Casa") that connects the devices, scans them, runs the safe optimizations below and lets the user ask Claude, all without a terminal. For a routine check or cleanup, suggest it first. Use this skill for what the app does not cover: the PC, thermal or load analysis, uninstalling, anything outside its fixed list of actions. The app keeps its own device list in `~/.casa/state.json` in Termux (mounted at `/opt/casa-data` while it runs); adb pairing is shared, so a device paired in one works in the other. If this skill and the app disagree on a command or a threshold, fix both (`home-devices/casa/actions.py`, `health.py`).
 
 ## First: where is this session running?
 

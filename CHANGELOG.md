@@ -12,6 +12,9 @@ Regole di bump:
 Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
+## 2026-12-22
+- New `home-devices/` app ("Casa"), at the user's request: connect the TV, tablet and phone, check and clean them, and ask Claude about them from the phone without a terminal. device-health 1.2.0 points to it for routine checks. CI runs its tests.
+
 ## 2026-12-18
 - Show UI changes before they ship, at the user's request (my-home-library: a redesign was merged without the user seeing the built screens and a sticker was chosen from words): global `CLAUDE.md` new section "Show UI changes before they ship"; project-lifecycle 1.20.0 (preview rule: mockup of any new visible element confirmed before building, screenshots before merge, multi-screen changes say how many screens); product-ownership 1.28.0 (manual gate: screenshots or artifact sent with `SendUserFile` before the merge question, standing autonomy never covers a visible UI change); orchestrating-agents 2.13.0 ("Visible UI tickets" adds the same two stops).
 
