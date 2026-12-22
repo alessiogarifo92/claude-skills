@@ -12,6 +12,12 @@ Regole di bump:
 Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
+## 2026-12-22
+- Global `CLAUDE.md`: new section "Web search and scraping: fall back to Tavily when Firecrawl fails", at the user's request (Firecrawl out of credits).
+- worktree-manager 1.7.1 — `worktree.sh` no longer pipes into `grep -q` under `pipefail`: an early grep exit could fail the pipeline and make `cleanup` treat a registered worktree as an orphan.
+- orchestrating-agents 2.13.1 and `scripts/model-guard.sh`: model ids updated to 5.6.
+- `templates/project-CLAUDE-bootstrap.md`: the skills repo is public, no longer described as private.
+
 ## 2026-12-18
 - Show UI changes before they ship, at the user's request (my-home-library: a redesign was merged without the user seeing the built screens and a sticker was chosen from words): global `CLAUDE.md` new section "Show UI changes before they ship"; project-lifecycle 1.20.0 (preview rule: mockup of any new visible element confirmed before building, screenshots before merge, multi-screen changes say how many screens); product-ownership 1.28.0 (manual gate: screenshots or artifact sent with `SendUserFile` before the merge question, standing autonomy never covers a visible UI change); orchestrating-agents 2.13.0 ("Visible UI tickets" adds the same two stops).
 

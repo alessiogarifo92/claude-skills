@@ -18,17 +18,17 @@ expect() { # expect <deny|pass> <label> <tool_name> <model|-> <prompt> [env]
 T=mcp__claude-code-remote__create_session
 expect deny "no model"                         $T -                  "Ticket #99 meccanica"
 expect deny "empty model"                      $T ""                 "Ticket #99 meccanica"
-expect deny "sonnet on a code ticket"          $T claude-sonnet-5-5  "Ticket da implementare: #99 corsie cieche"
+expect deny "sonnet on a code ticket"          $T claude-sonnet-5-6  "Ticket da implementare: #99 corsie cieche"
 expect deny "haiku on a code ticket"           $T claude-haiku-5-5   "Stage 31 livelli"
-expect pass "opus"                             $T claude-opus-5-5    "Ticket da implementare: #99"
+expect pass "opus"                             $T claude-opus-5-6    "Ticket da implementare: #99"
 expect pass "opus alias, any case"             $T Opus               "x"
-expect pass "sonnet declared code-free"        $T claude-sonnet-5-5  $'Playtest stage 30.\nSESSIONE SENZA CODICE: non modificare codice.'
-expect pass "marker is case-insensitive"       $T claude-sonnet-5-5  "sessione senza codice — ricerca"
-expect pass "other tool ignored"               Bash claude-sonnet-5-5 "x"
-expect pass "off switch"                       $T claude-sonnet-5-5  "codice" MODEL_GUARD_OFF=1
+expect pass "sonnet declared code-free"        $T claude-sonnet-5-6  $'Playtest stage 30.\nSESSIONE SENZA CODICE: non modificare codice.'
+expect pass "marker is case-insensitive"       $T claude-sonnet-5-6  "sessione senza codice — ricerca"
+expect pass "other tool ignored"               Bash claude-sonnet-5-6 "x"
+expect pass "off switch"                       $T claude-sonnet-5-6  "codice" MODEL_GUARD_OFF=1
 expect pass "custom code models"               $T claude-fable-5-2   "x" "MODEL_GUARD_CODE_MODELS=opus|fable"
 got="$(printf 'not json' | bash "$G")"
 if [ -z "$got" ]; then echo "ok   - pass <- unreadable input fails open"; else echo "FAIL - unreadable input: $got"; FAIL=1; fi
-reason="$(python3 -c 'import json; print(json.dumps({"tool_name":"mcp__claude-code-remote__create_session","tool_input":{"model":"claude-sonnet-5-5","prompt":"x"}}))' | bash "$G")"
-if grep -q 'claude-opus-5-5' <<<"$reason" && grep -q 'SESSIONE SENZA CODICE' <<<"$reason"; then echo "ok   - deny reason names the fix"; else echo "FAIL - deny reason: $reason"; FAIL=1; fi
+reason="$(python3 -c 'import json; print(json.dumps({"tool_name":"mcp__claude-code-remote__create_session","tool_input":{"model":"claude-sonnet-5-6","prompt":"x"}}))' | bash "$G")"
+if grep -q 'claude-opus-5-6' <<<"$reason" && grep -q 'SESSIONE SENZA CODICE' <<<"$reason"; then echo "ok   - deny reason names the fix"; else echo "FAIL - deny reason: $reason"; FAIL=1; fi
 [ $FAIL -eq 0 ] && echo "all passed" || { echo "SOME FAILED"; exit 1; }
