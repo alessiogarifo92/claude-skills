@@ -127,6 +127,10 @@ function proposalNotes(only) {
     h("div", { className: "row" }, h("button", { className: "main", onclick: () => answer(p, true) }, "Esegui"), h("button", { className: "quiet", onclick: () => answer(p, false) }, "Lascia com'è")))));
 }
 
+const noClaude = () => h("p", { className: "soft" }, "Non trovo Claude Code su questo telefono: i controlli funzionano, le domande no.");
+const questions = (list) => h("div", { className: "chips" }, list.map((q) => h("button", { className: "link", disabled: asking, onclick: () => ask(q) }, q)));
+const reopen = () => talk.length ? h("div", { className: "gap" }, h("button", { className: "quiet", onclick: () => go("chat") }, asking ? "Claude sta lavorando" : "Riapri la conversazione")) : null;
+
 function home() {
   const tvs = S.devices.filter((d) => d.kind === "tv"), rest = S.devices.filter((d) => d.kind !== "tv");
   const shelves = [...tvs.map((d) => [d])];
@@ -134,7 +138,8 @@ function home() {
   const off = S.devices.filter((d) => !d.online), on = S.devices.filter((d) => d.online);
   if (!S.devices.length) return [top("Casa"), h("p", { className: "soft" }, "Collega la TV o il tablet: poi li controlli e li sistemi da qui."),
     h("div", { className: "shelf" }, h("button", { className: "dev tv off", onclick: () => go("add") }, h("span", { className: "screen" }, h("b", {}, "La tua TV"), h("small", {}, "Non ancora collegata")))),
-    h("div", { className: "gap" }, h("button", { className: "main wide", onclick: () => go("add") }, "Collega un dispositivo")), S.problem && h("p", { className: "warn" }, S.problem)];
+    h("div", { className: "gap" }, h("button", { className: "main wide", onclick: () => go("add") }, "Collega un dispositivo")), S.problem && h("p", { className: "warn" }, S.problem),
+    S.claude ? h("section", {}, h("h2", {}, "Puoi già chiedere"), questions(["Come accendo Debug wireless sulla TV?", "Cosa puoi fare per me?"])) : h("div", { className: "gap" }, noClaude()), reopen(), S.claude && askBar()];
   return [top("Casa", false, h("button", { className: "icon", "aria-label": "Collega un dispositivo", onclick: () => go("add") }, icon("plus"))),
     S.problem && h("p", { className: "warn" }, S.problem),
     shelves.map((row) => h("div", { className: "shelf" }, row.map(silhouette))),
@@ -142,10 +147,9 @@ function home() {
       on.length ? h("button", { className: "main", disabled: busy.size > 0, onclick: () => on.forEach((d) => scan(d.id)) }, "Controlla tutto") : null,
       off.length ? h("button", { className: on.length ? "quiet" : "main", disabled: busy.size > 0, onclick: () => off.forEach((d) => work(d.id, async () => { await api(`devices/${d.id}/connect`, {}); })) }, "Ricollega") : null),
     proposalNotes(),
-    S.claude ? h("section", {}, h("h2", {}, "Puoi chiedere"), h("div", { className: "chips" },
-      [tvs[0] && "Perché la TV è lenta?", "Quali app non uso da mesi?", "Cosa occupa più spazio?"].filter(Boolean).map((q) => h("button", { className: "link", disabled: asking, onclick: () => ask(q) }, q))))
-      : h("p", { className: "soft" }, "Claude Code non è installato su questo telefono: i controlli funzionano, le domande no."),
-    talk.length ? h("button", { className: "quiet", onclick: () => go("chat") }, asking ? "Claude sta lavorando" : "Riapri la conversazione") : null,
+    S.claude ? h("section", {}, h("h2", {}, "Puoi chiedere"), questions([tvs[0] && "Perché la TV è lenta?", "Quali app non uso da mesi?", "Cosa occupa più spazio?"].filter(Boolean)))
+      : noClaude(),
+    reopen(),
     S.history.length ? h("section", {}, h("h2", {}, "Ultime modifiche"), historyList(S.history.slice(0, 5))) : null,
     S.claude && askBar()];
 }

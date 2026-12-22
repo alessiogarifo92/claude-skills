@@ -209,6 +209,12 @@ class Assistant(Base):
         argv, prompt, android_root = json.loads((self.tmp / "data" / "args").read_text())
         self.assertEqual(argv[-2:], ["--resume", "s1"]); self.assertIn("TV (id 1)", prompt); self.assertNotIn("E ora?", " ".join(argv)); self.assertFalse(android_root)
 
+    def test_found_through_the_login_shell(self):
+        exe = str(self.tmp / "bin" / "claude")
+        with mock.patch("shutil.which", return_value=None), mock.patch.object(assistant, "CANDIDATES", ()), mock.patch.object(assistant, "_login", None), \
+                mock.patch("subprocess.run", return_value=mock.Mock(stdout=f"Welcome!\n{exe}\n")) as run:
+            self.assertEqual((assistant.binary(), assistant.binary()), (exe, exe)); run.assert_called_once()
+
     def test_locked_down(self):
         cmd = assistant.command("claude", None); self.assertEqual(cmd[cmd.index("--tools") + 1], "Bash"); self.assertIn("dontAsk", cmd)
         self.assertEqual([c for c in cmd if c.startswith("Bash(")], ["Bash(devctl)", "Bash(devctl *)"])
