@@ -135,6 +135,14 @@ else:
             open(rp, "w", encoding="utf-8").write(new); print("README matrix written")
         elif new != r: err("README matrix out of date — run: python3 scripts/validate.py --write-readme")
 
+# models are named by family (opus, sonnet, haiku): a versioned id goes stale at the next release
+PINNED = re.compile(r"claude-(?:opus|sonnet|haiku|fable)-\d")
+for pat in ("CLAUDE.md", "*/SKILL.md", "agents/*.md", "scripts/*.sh", "templates/*", "settings.json"):
+    for f in sorted(glob.glob(os.path.join(ROOT, pat))):
+        if f.endswith("_test.sh"): continue
+        for i, line in enumerate(open(f, encoding="utf-8"), 1):
+            if PINNED.search(line): err(f"{os.path.relpath(f, ROOT)}:{i}: versioned model id, use the family name")
+
 for w in warnings: print("WARN ", w)
 for e in errors: print("ERROR", e)
 print(f"{len(skills)} skills, {len(agents)} agents, {len(errors)} errors, {len(warnings)} warnings")
