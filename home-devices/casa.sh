@@ -109,8 +109,10 @@ case "${1:-start}" in
     # A folder of its own: Claude Code remembers "trust this folder" everywhere except in the home directory.
     echo "Se compare una domanda (Trust...? oppure Enable Remote Control?), scrivi y e premi Invio."
     echo "Poi apri l'app Claude, sezione Code: la sessione si chiama Casa. Lascia aperta questa finestra."
+    # ANDROID_ROOT makes Claude Code 2.1.347+ crash here (anthropics/claude-code#117449). Unset it in the
+    # login shell: the container's profile sets it again.
     # shellcheck disable=SC2016 # expanded inside the container
-    inside bash -lc 'PATH="$PATH:$HOME/.local/bin:$HOME/.npm-global/bin:/usr/local/bin"; mkdir -p "$HOME/casa" && cd "$HOME/casa" && exec claude remote-control --name "Casa"'
+    inside bash -lc 'unset ANDROID_ROOT; PATH="$PATH:$HOME/.local/bin:$HOME/.npm-global/bin:/usr/local/bin"; mkdir -p "$HOME/casa" && cd "$HOME/casa" && exec claude remote-control --name "Casa"'
     code=$?
     # Termux closes the window with the command: keep it open, or the reason is never seen.
     echo; echo "Casa con Claude si è fermata (codice $code). Il motivo è scritto qui sopra."

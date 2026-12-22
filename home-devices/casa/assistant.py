@@ -78,6 +78,7 @@ def ask(message, focus=None):
         work = store.data_dir() / "workspace"
         work.mkdir(exist_ok=True)
         env = {**os.environ, "CASA_DATA": str(store.data_dir()), "PATH": f"{ROOT}:{os.environ.get('PATH', '')}"}
+        env.pop("ANDROID_ROOT", None)  # with it, Claude Code 2.1.347+ crashes in Termux: anthropics/claude-code#117449
         with open(store.data_dir() / "claude.log", "w") as errlog:
             proc = subprocess.Popen(command(exe, session), cwd=work, env=env, stdin=subprocess.PIPE,
                                     stdout=subprocess.PIPE, stderr=errlog, text=True, errors="replace")

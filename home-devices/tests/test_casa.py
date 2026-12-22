@@ -188,7 +188,7 @@ class Devctl(Base):
 
 FAKE_CLAUDE = """#!/usr/bin/env python3
 import json, os, sys
-q = sys.stdin.read(); open(os.environ["CASA_DATA"] + "/args", "w").write(json.dumps([sys.argv, q]))
+q = sys.stdin.read(); open(os.environ["CASA_DATA"] + "/args", "w").write(json.dumps([sys.argv, q, "ANDROID_ROOT" in os.environ]))
 if "rompi" in q: sys.exit(1)
 p = lambda x: print(json.dumps(x), flush=True)
 print("not json")
@@ -203,10 +203,11 @@ class Assistant(Base):
         super().setUp(); exe = self.tmp / "bin" / "claude"; exe.write_text(FAKE_CLAUDE); exe.chmod(0o755)
 
     def test_answers_and_resumes(self):
+        os.environ["ANDROID_ROOT"] = "/system"
         self.assertEqual([e["type"] for e in assistant.ask("Come va?")], ["step", "text"])
         self.assertEqual(store.load()["chat"], "s1"); list(assistant.ask("E ora?", "TV (id 1)"))
-        argv, prompt = json.loads((self.tmp / "data" / "args").read_text())
-        self.assertEqual(argv[-2:], ["--resume", "s1"]); self.assertIn("TV (id 1)", prompt); self.assertNotIn("E ora?", " ".join(argv))
+        argv, prompt, android_root = json.loads((self.tmp / "data" / "args").read_text())
+        self.assertEqual(argv[-2:], ["--resume", "s1"]); self.assertIn("TV (id 1)", prompt); self.assertNotIn("E ora?", " ".join(argv)); self.assertFalse(android_root)
 
     def test_locked_down(self):
         cmd = assistant.command("claude", None); self.assertEqual(cmd[cmd.index("--tools") + 1], "Bash"); self.assertIn("dontAsk", cmd)

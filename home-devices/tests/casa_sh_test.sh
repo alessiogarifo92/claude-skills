@@ -30,6 +30,7 @@ touch "$HOME/up"; run start
 check "already running: only opens it" test "$(cat "$LOG")" = "open http://127.0.0.1:8765/?k=$key"
 run remote
 check "remote control starts in its own folder" grep -q 'casa" && exec claude remote-control' "$LOG"
+check "remote control avoids the ANDROID_ROOT crash" grep -q "unset ANDROID_ROOT" "$LOG"
 check "remote control: the reason of a stop stays on screen" grep -q "si è fermata (codice 0)" "$TMP/out"
 echo 'CASA_DISTRO=alpine CASA_USER=bob' > "$HOME/.casa/config"; run remote
 check "config overrides detection" grep -q "login alpine --user bob" "$LOG"
