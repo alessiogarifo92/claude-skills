@@ -92,6 +92,9 @@ Ask the user for the OK before any `sudo` or tool installation. Once the OK is g
 ## Every implementation ticket ships with unit tests, not just a Playwright/manual pass
 Every implementation ticket — feature, bug fix, or behavior-changing refactor — ships unit tests for the changed logic, error paths and edge cases included, in addition to the browser/manual checks, and wired into the pipeline's coverage report where one exists. Detail: `test-verification`, "Unit layer: mandatory on every implementation ticket".
 
+## Slow CI or tests get fixed when noticed
+A slow CI pipeline, test run or single test delays every deploy: whenever one shows up, improve it without being asked (small fixes in the current ticket, larger ones in their own ticket started right away), never by dropping or weakening tests. Thresholds and method: `test-verification`, "Slow CI and slow tests are defects".
+
 ## Never wipe shared DB data while another ticket is in progress
 Destructive operations on a shared database — resetting/seeding fixtures, `migrate:fresh`, wiping tables, deleting mock data inserted for a manual check — run only when no *other* ticket carries the `in progress` label (`gh issue list --label "in progress"`; remote: the REST call above), excluding your own. This binds automated runs (`test-runner`, CI-style suites) exactly as much as the manual-verification stack.
 - If another ticket is in progress, wait, or use something non-destructive: data scoped to your ticket, a transaction that rolls back, or a separate schema/database for automated tests.

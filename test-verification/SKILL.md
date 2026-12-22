@@ -1,7 +1,7 @@
 ---
 name: test-verification
 description: Use when deciding what to run to verify a code change - choosing the narrowest meaningful set of tests, lint, type checks, or manual smoke checks for backend, frontend, mobile app, database, or API changes - and before claiming any change is done, fixed, or passing
-version: 1.14.1
+version: 1.15.0
 ---
 
 # Test Verification
@@ -77,6 +77,16 @@ Playwright proves the UI works; this pass catches what makes it look generated o
 - Fix what the pass finds inside the ticket's scope; anything wider (a token change, a redesign) goes back to the user as a proposal, never silently into this ticket — `DESIGN.md` was a phase-3.5 decision.
 - List what was run and what was fixed in the `## Test info` comment, so the user's check starts from a cleaner page and knows what was already looked at.
 - If the skills are missing (`ls ~/.claude/skills/impeccable`), run `scripts/install-design-skills.sh` from the skills clone; if it cannot fetch (offline), say so in the handoff and skip the pass visibly — never report it as run.
+
+## Slow CI and slow tests are defects: fix them as they show up
+Every wait on CI or a test run delays the deploy. Whenever a ticket, a release or a check-in meets a slow one, improve it without waiting to be asked.
+- **Look at the durations every time**: CI wall-clock per job (`gh api repos/<owner>/<repo>/actions/runs/<id>/jobs`, `started_at`/`completed_at`) and the slowest tests in the runner's report.
+- **Slow means**: CI over about 15 minutes from push to green, a local full run over about 5 minutes, a single test over about 30 seconds or above half its timeout (it will turn flaky on a slower runner), or a duration that has clearly grown since the last tickets.
+- **How to fix, cheapest first**: seed state directly instead of driving the UI to it; remove fixed sleeps and repeated builds; cache dependencies and browsers; cancel superseded runs; run jobs and shards in parallel; skip a whole suite only for changes that cannot affect it (docs-only paths), keeping required checks reporting.
+- **Where**: a few lines inside the current ticket's scope go in that ticket; anything larger gets its own ticket, opened and started right away (code, so on opus), without holding back the ticket in hand.
+- **Never buy speed with coverage**: no test deleted, skipped, quarantined or weakened, and every test still runs exactly once across shards.
+- **Say what it gained and cost**: wall-clock before and after from real runs, and on a private repo the billed minutes too. Anything that costs money (larger runners, a paid service) needs the user's OK.
+- **Why:** on mix-splash the e2e job grew to 2.5-3 hours in a single job; a release waited most of a day on it, and one 2-minute test that spent its time dragging the map to the level failed it twice.
 
 ## Local verification is the push gate; CI is the second net
 Every push (topic branch included) is preceded by the full local run of the same checks CI would run — tests with coverage, lint/format, typecheck, build, and the e2e/browser suite — with the output read in this session. A project carries one entry point for it (e.g. `npm run verify`, `make verify`) that the CI workflow also calls, so local and CI can never drift apart. Never push "to let CI tell me".
