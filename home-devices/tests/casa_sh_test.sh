@@ -14,7 +14,7 @@ printf '#!/bin/bash\necho "open $*" >> "$LOG"\n' > "$TMP/bin/termux-open-url"
 printf '#!/bin/bash\n[ -e "$HOME/up" ]\n' > "$TMP/bin/curl"
 printf '#!/bin/bash\ntrue\n' > "$TMP/bin/termux-wake-lock"
 chmod +x "$TMP/bin/"*; export PATH="$TMP/bin:$PATH"
-run() { : > "$LOG"; bash "$ROOT/casa.sh" "$@" > "$TMP/out" 2>&1; }
+run() { : > "$LOG"; bash "$ROOT/casa.sh" "$@" > "$TMP/out" 2>&1 < /dev/null; }
 
 run install
 check "install succeeds" grep -q "Fatto (ambiente: ubuntu, utente: ale)" "$TMP/out"
@@ -30,6 +30,7 @@ touch "$HOME/up"; run start
 check "already running: only opens it" test "$(cat "$LOG")" = "open http://127.0.0.1:8765/?k=$key"
 run remote
 check "remote control starts in its own folder" grep -q 'casa" && exec claude remote-control' "$LOG"
+check "remote control: the reason of a stop stays on screen" grep -q "si è fermata (codice 0)" "$TMP/out"
 echo 'CASA_DISTRO=alpine CASA_USER=bob' > "$HOME/.casa/config"; run remote
 check "config overrides detection" grep -q "login alpine --user bob" "$LOG"
 rm "$HOME/.casa/config" "$R/installed-rootfs/ubuntu/usr/bin/adb"; run install

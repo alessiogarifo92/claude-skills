@@ -244,7 +244,7 @@ class Web(Base):
 
     def test_key_becomes_cookie(self):
         r, _ = self.call("GET", f"/?k={store.token()}", Cookie=None); self.assertEqual((r.status, r.getheader("Location")), (302, "/"))
-        self.assertIn("HttpOnly; SameSite=Strict", r.getheader("Set-Cookie")); self.assertEqual(self.call("GET", "/?k=wrong", Cookie=None)[0].status, 401)
+        self.assertIn("HttpOnly; SameSite=Lax", r.getheader("Set-Cookie")); self.assertEqual(self.call("GET", "/?k=wrong", Cookie=None)[0].status, 401)
 
     def test_files(self):
         self.assertIn("text/html", self.call("GET", "/")[0].getheader("Content-Type")); self.assertEqual(self.call("GET", "/manifest.webmanifest", Cookie=None)[0].status, 200)

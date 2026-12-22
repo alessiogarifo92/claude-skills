@@ -73,6 +73,8 @@ serve() {
   inside python3 /opt/casa/run.py
 }
 
+stop_server() { pkill -f /opt/casa/run.py 2>/dev/null || true; } # so that the new version is the one that runs
+
 shortcut() { # shortcut <file> <casa.sh command>
   printf '#!/data/data/com.termux/files/usr/bin/bash\nexec bash "%s/casa.sh" %s\n' "$APP" "$2" > "$1"
   chmod 700 "$1"
@@ -82,6 +84,7 @@ case "${1:-start}" in
   install)
     find_container
     inside sh -c 'command -v python3 >/dev/null && command -v adb >/dev/null' || die "in $CASA_DISTRO mancano python3 o adb"
+    stop_server
     ensure_token
     mkdir -p "$HOME/.shortcuts" "$HOME/.termux/boot"; chmod 700 "$HOME/.shortcuts" "$HOME/.termux/boot"
     shortcut "$HOME/.shortcuts/Casa" start
@@ -104,8 +107,15 @@ case "${1:-start}" in
     find_container
     termux-wake-lock 2>/dev/null || true
     # A folder of its own: Claude Code remembers "trust this folder" everywhere except in the home directory.
+    echo "Se compare una domanda (Trust...? oppure Enable Remote Control?), scrivi y e premi Invio."
+    echo "Poi apri l'app Claude, sezione Code: la sessione si chiama Casa. Lascia aperta questa finestra."
     # shellcheck disable=SC2016 # expanded inside the container
-    inside bash -lc 'mkdir -p "$HOME/casa" && cd "$HOME/casa" && exec claude remote-control --name "Casa"'
+    inside bash -lc 'PATH="$PATH:$HOME/.local/bin:$HOME/.npm-global/bin:/usr/local/bin"; mkdir -p "$HOME/casa" && cd "$HOME/casa" && exec claude remote-control --name "Casa"'
+    code=$?
+    # Termux closes the window with the command: keep it open, or the reason is never seen.
+    echo; echo "Casa con Claude si è fermata (codice $code). Il motivo è scritto qui sopra."
+    read -r -p "Premi Invio per chiudere. " _ || true
+    exit "$code"
     ;;
   update)
     tmp="$(mktemp -d "$DATA/update.XXXXXX")"
@@ -114,7 +124,8 @@ case "${1:-start}" in
     tar xzf "$tmp/app.tgz" -C "$tmp" --strip-components=1
     [ -f "$tmp/home-devices/casa.sh" ] || die "la versione $CASA_REF non contiene l'app"
     cp -R "$tmp/home-devices/." "$APP/"
-    echo "Aggiornata. Chiudi e riapri Casa."
+    stop_server
+    echo "Aggiornata. Riapri Casa."
     exit 0 # this file has just been replaced: do not read further
     ;;
   *) sed -n '2,12p' "$0"; exit 2 ;;

@@ -102,7 +102,9 @@ class Handler(BaseHTTPRequestHandler):
         url = urllib.parse.urlsplit(self.path)
         key = urllib.parse.parse_qs(url.query).get("k", [""])[0]
         if url.path == "/" and hmac.compare_digest(key.encode(), store.token().encode()):
-            cookie = f"{COOKIE}={store.token()}; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000"
+            # Lax, not Strict: Chrome opened by another app (Termux) counts as cross-site and would withhold it.
+            # Changes are still safe from other sites: every POST needs our own Origin.
+            cookie = f"{COOKIE}={store.token()}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000"
             return self._send(302, b"", "text/plain", (("Location", "/"), ("Set-Cookie", cookie)))
         if not self._guard(url.path):
             return None
