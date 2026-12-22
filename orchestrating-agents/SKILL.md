@@ -1,7 +1,7 @@
 ---
 name: orchestrating-agents
 description: Use when dispatching any subagent or coordinating multi-phase work (research → plan → implement → verify → deploy) — covers picking the model for the task, writing the dispatch brief, and verifying each agent's report before the next phase.
-version: 2.11.0
+version: 2.13.0
 ---
 
 # Orchestrating Agents
@@ -27,7 +27,7 @@ This skill governs HOW to orchestrate once `direct-execution`'s decision tree sa
 | 3. Planning | Main session (`writing-plans` only for real multi-step work); `architect` as second opinion on L3 designs; user approves the plan | main session (`writing-plans` raises the turn to opus·high) |
 | 4. Implementation | Direct by default (`test-driven-development`). Delegate one whole scoped piece: `implementer` (feature+tests), `quick-debugger` (localized bug), `refactor-optimizer` (behavior-preserving cleanup); independent tickets in parallel via `subagent-driven-development`; `executing-plans` when a written plan drives it | `implementer` opus·high; `quick-debugger` opus·high; `refactor-optimizer` opus·medium |
 | 5. Verification | `test-runner` runs suites/lint (keeps logs out of context); `verifier` re-derives a gating claim blind; orchestrator re-checks (gate below); manual browser check with the user per global rules | haiku·low / sonnet·medium + main session |
-| 6. Review | `requesting-code-review` decides; level-gated per `cross-verification` (L1 `reviewer` alone; L2 + the relevant lens; L3 `reviewer` + `security-auditor` + `architect` in parallel and a `critic` reconciling, Mode C); `receiving-code-review` governs the feedback | opus·high |
+| 6. Review | `requesting-code-review` decides; level-gated per `cross-verification` (L1 `reviewer` alone; L2 + the relevant lens; L3 `reviewer` + `security-auditor` + `architect` in parallel and a `critic` reconciling, Mode C); `receiving-code-review` governs the feedback; `design-critic` on the running app for a new screen, a redesign or a "make it nicer" request ("Visible UI tickets" below) | opus·high |
 | 7. Deploy / closing | Main session decides and does all git (sonnet is enough for the git and ticket bookkeeping; `deploy-readiness` raises the go/no-go turn to opus). `release-auditor` + `security-auditor` + `verifier` gate the deploy (`deploy-readiness`); `github-ops` only for mechanical follow-through once every decision is made | main session + sonnet·high / haiku·low |
 | 8. Launch / marketing | `marketing-strategist` drafts 2+ variants, `critic` red-teams (`cross-verification` Mode F); the user approves anything external | opus·medium |
 
@@ -84,6 +84,8 @@ Everything else — project conventions, user rules from the global CLAUDE.md, c
 - Delegating Laravel work? Name `laravel-architecture` in the brief (the Boost rule lives there) or restate the rule.
 - Delegating a test run that touches a shared DB? Restate the no-destructive-reset constraint.
 - Delegating an implementation? Restate the test-coverage expectation (unit tests for changed logic, error paths included).
+
+**Visible UI tickets.** When the change alters what the user sees, the brief tells the implementer to read the project's `DESIGN.md` and impeccable's `reference/craft-floor.md` before writing, to run `impeccable detect` on the changed files and on the running URL, to return desktop and mobile screenshots as EVIDENCE, and never to certify the look itself: its job ends at "built to `DESIGN.md`, detector output attached". The orchestrator then dispatches `design-critic` (opus) for a new screen, a redesign or a "make it nicer" request, at most 2 rounds, and sends its ranked fixes back to the implementer; a small tweak gets the detector only. The rubric both use is `project-lifecycle/anti-generic-checklist.md`. The orchestrator never merges such a ticket before the user has been shown the screenshots (or an artifact) of the built result, and a new visible element is mocked up and confirmed before the implementer is dispatched (`project-lifecycle`, preview rule).
 
 A brief that says "follow our conventions" delegates a lookup the agent may not be able to perform. The failure is silent: plausible work that ignores a rule, surfacing only at your verification gate — or after merge.
 
