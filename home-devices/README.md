@@ -6,7 +6,14 @@ Runs entirely on the phone, inside the Termux container that already holds adb a
 
 ## Install (once)
 
-Install from F-Droid, the same source as Termux itself, or Android refuses them: [Termux:Widget](https://f-droid.org/en/packages/com.termux.widget) and, to start at boot, [Termux:Boot](https://f-droid.org/en/packages/com.termux.boot/).
+Termux:Widget (and Termux:Boot, to start at boot) must come from the same source as Termux itself. To see which one it is, run `echo $TERMUX_APK_RELEASE` in Termux:
+
+| It prints | Widget | Boot |
+|---|---|---|
+| `F_DROID` | [F-Droid](https://f-droid.org/en/packages/com.termux.widget) | [F-Droid](https://f-droid.org/en/packages/com.termux.boot/) |
+| `GITHUB` | [GitHub](https://github.com/termux/termux-widget/releases/latest) | [GitHub](https://github.com/termux/termux-boot/releases/latest) |
+
+`INSTALL_FAILED_SHARED_USER_INCOMPATIBLE` means the source is the wrong one: take the other. Do not uninstall Termux to fix it, that deletes the container, the pairing keys and the Claude login.
 
 In Termux (not inside the container):
 
