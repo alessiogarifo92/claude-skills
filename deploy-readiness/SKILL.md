@@ -1,7 +1,7 @@
 ---
 name: deploy-readiness
 description: Use when a project or change is about to be deployed or made publicly reachable — choosing the hosting target, preparing secrets and config, migrations and rollback, the go/no-go check, post-deploy smoke tests, and the recurring cost actually billed — the deploy itself, not the earlier choice of stack or hosting (`market-analyst`)
-version: 1.8.0
+version: 1.8.1
 model: opus
 effort: high
 ---
@@ -21,7 +21,7 @@ Deploy is where an unverified assumption becomes an incident. This skill makes t
 ## Versioning and releases (every app)
 Every app carries a semver version `X.Y.Z`, a `CHANGELOG.md` section per version, and a tag + GitHub release `vX.Y.Z` on the commit it describes: fix = `Z`, new feature = `Y`, breaking change (data, API or a removed feature) = `X`. This is for apps, not for repos that only hold docs or configuration.
 - **Bump in the ticket's PR**: version (`package.json`, or the stack's own file) and the `## X.Y.Z` changelog section, computed from the default branch as it is at merge time (a sibling PR may have taken the number: rebase and take the next one). Mobile apps bump when a release is asked for, gathering the changes since the last tag, and raise the build number the store requires.
-- **Web app (a merge to the default branch deploys it): release every deploy, without asking.** After the deploy is verified, run `release.yml` with `dry_run: true`, read the summary, and if it names the deployed SHA and the expected version run it with `dry_run: false`. This standing consent, given by the user on 2026-12-23, covers the tag and the release only, never the merge, the deploy, spend or the manual and visual gates.
+- **Web app: release every deploy, without asking** (whether a merge or a manual workflow deploys it). After the deploy is verified, run `release.yml` with `dry_run: true`, read the summary, and if it names the deployed SHA and the expected version run it with `dry_run: false`. This standing consent, given by the user on 2026-12-23, covers the tag and the release only, never the merge, the deploy, spend or the manual and visual gates.
 - **Mobile or store app (APK, TestFlight, Play): release only when the user asks**, after their yes on the dry-run summary.
 - **The running app shows its version** (settings, about or footer), injected at build time. It is a visible change: preview it first, like any other.
 - **A project without this** (no `release.yml`, version `0.0.0`) gets it in its next ticket that deploys, not in a separate sweep: copy `templates/release-workflow.yml`, adapt the `ADAPT` lines, start at `1.0.0` if it is already live, else `0.1.0`, and say so in the report.
