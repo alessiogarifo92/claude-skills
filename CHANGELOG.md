@@ -13,6 +13,7 @@ Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
 ## 2026-12-23
+- deploy-readiness 1.8.1 — the automatic web-app release also covers projects whose deploy is started by hand.
 - Every app is versioned and released, at the user's request: global `CLAUDE.md` new section; deploy-readiness 1.8.0 "Versioning and releases" (web apps tagged and released after each deploy without asking, mobile on request, version visible in the app, existing projects adopt it at their next deploying ticket); product-ownership 1.29.0 and project-lifecycle 1.21.0 point to it; `templates/release-workflow.yml` header.
 
 ## 2026-12-22
