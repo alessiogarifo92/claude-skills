@@ -58,7 +58,7 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `cross-verification` | 1.1.5 | opus | high |
 | `database-design` | 1.2.0 | opus | high |
 | `debugging-workflow` | 1.0.3 | sonnet | high |
-| `deploy-readiness` | 1.7.0 | opus | high |
+| `deploy-readiness` | 1.8.0 | opus | high |
 | `device-health` | 1.1.0 | main | low |
 | `direct-execution` | 1.4.2 | main | medium |
 | `docs-and-specs` | 1.0.2 | sonnet | medium |
@@ -72,8 +72,8 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `orchestrating-agents` | 2.14.0 | main | high |
 | `principal-engineering-core` | 1.2.0 | opus | high |
 | `product-marketing-strategist` | 1.1.1 | opus | medium |
-| `product-ownership` | 1.28.0 | sonnet | medium |
-| `project-lifecycle` | 1.20.0 | main | high |
+| `product-ownership` | 1.29.0 | sonnet | medium |
+| `project-lifecycle` | 1.21.0 | main | high |
 | `python-backend` | 1.0.3 | main | high |
 | `receiving-code-review` | 1.1.0 | opus | medium |
 | `refactoring-strategy` | 1.0.1 | sonnet | high |

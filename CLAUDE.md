@@ -80,6 +80,9 @@ When a project needs a new repository, Claude prepares it completely itself — 
 Every web deploy (static site, SPA, PWA) must make a user see the new version on the next load, never a copy the browser or CDN cached from before. Assets get a per-deploy fingerprint: hashed file names from the bundler (Vite, Next) or, for hand-written sites, `?v=<short sha>` added to every CSS/JS reference by the deploy workflow, with a check that fails the deploy if a reference was missed; the HTML entry is revalidated (`no-cache`), and a service worker's cache name changes per build. After a deploy, tell the user when it finished (ora italiana) and how to see it. Detail and the per-host specifics: `deploy-readiness`, step 2d.
 - **Why:** portfolio #2, 8 Dec 2026: the deploy succeeded, but GitHub Pages serves `max-age=600` and the page loaded an unversioned `content.js`, so the user's phone kept showing the removed projects.
 
+## Every app is versioned and released
+A change to an app ships with a new semver version, a `CHANGELOG.md` section and a tag + GitHub release: automatic after every deploy for web apps (standing consent for tag and release only), on the user's request for mobile apps. Load `deploy-readiness`, "Versioning and releases", before opening a PR that will deploy.
+
 ## Always name models by family, never by version
 Wherever a model is chosen (`create_session`, the `Agent` tool, agent and skill frontmatter, scripts, prompts, workflows) write the family name `opus`, `sonnet` or `haiku`, never a versioned id, so a new release is picked up with no edit. A versioned id belongs only where an API call in a product's own code requires one (look up the newest with the `claude-api` skill) or in a record of what ran. `scripts/validate.py` fails on a versioned id in skills, agents, hooks or templates.
 

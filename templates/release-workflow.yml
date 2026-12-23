@@ -6,7 +6,8 @@
 # Copy to <project>/.github/workflows/release.yml and adapt the lines marked ADAPT: the CI workflow whose green run
 # the commit needs, where the version lives (package.json here), the build of the files to attach.
 # Run it twice: dry_run on (the default) shows in the run summary the tag, commit, title and notes it would create;
-# then dry_run off, only after the user's explicit OK on that summary.
+# then dry_run off: at once for a web app (standing consent, deploy-readiness "Versioning and releases"), only after
+# the user's explicit OK on that summary for a mobile app.
 #
 # A tag created with GITHUB_TOKEN starts no other workflow (GitHub's rule: only workflow_dispatch and
 # repository_dispatch runs are created), so an `on: push: tags: ['v*']` build never fires for it: build the files
