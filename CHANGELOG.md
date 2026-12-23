@@ -12,6 +12,9 @@ Regole di bump:
 Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
+## 2026-12-23
+- Every app is versioned and released, at the user's request: global `CLAUDE.md` new section; deploy-readiness 1.8.0 "Versioning and releases" (web apps tagged and released after each deploy without asking, mobile on request, version visible in the app, existing projects adopt it at their next deploying ticket); product-ownership 1.29.0 and project-lifecycle 1.21.0 point to it; `templates/release-workflow.yml` header.
+
 ## 2026-12-22
 - test-verification 1.15.0 — slow CI and slow tests are fixed when noticed (thresholds, cheapest fixes first, no coverage traded for speed); one-line pointer in the global `CLAUDE.md`, at the user's request.
 - Models are named by family, never by version, at the user's request: global `CLAUDE.md` new section; orchestrating-agents 2.14.0 and `scripts/model-guard.sh` say `opus`/`sonnet`; `scripts/validate.py` fails on a versioned id.

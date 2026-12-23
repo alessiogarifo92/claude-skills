@@ -1,7 +1,7 @@
 ---
 name: project-lifecycle
 description: Use when starting a new application or project from scratch (in any language — "nuovo progetto", "creami un'app", "facciamo un sito"), or evaluating one end to end, or when UI/UX for an app is about to be built or redesigned and no direction was picked from several drafts yet, or adding a new platform (iOS, Android, an installable PWA) to an app that already ships — from initial idea through tool/stack and cost decisions, architecture, breaking the work into tickets, implementation, and deploy — with the user steering each phase (when unattended, `autonomous-workflow` conducts it) — not for a single scoped ticket already in flight
-version: 1.20.0
+version: 1.21.0
 ---
 
 # Project Lifecycle
@@ -25,7 +25,7 @@ Owns the whole-project arc that sits above a single ticket: an idea becomes a va
 | R. Repo & CI (not a numbered phase: after phase 1, before phase 4) | the repo is created at the **end of phase 1** (confirmed in the phase-1 gate), with bootstrap `CLAUDE.md` and `docs/decisions.md`; CI and the manual-gate preview mechanism are set up before the first implementation ticket (`autonomous-workflow` stages 1.5 and 4.5) | User confirms repo creation; provider accounts are the user's |
 | 4. Tickets | `ticket-interrogation` first on any slice whose requirements are still fuzzy (it produces the ticket body), then `product-ownership` — one ticket per independently shippable slice, referencing the phase 2/3/3.5 decisions instead of re-deriving them; the whole batch gets its own milestone (e.g. "MVP") per `product-ownership`'s milestone convention, instead of only naming the range in ticket text | Each ticket drafted and confirmed per `product-ownership`'s own gate |
 | 5. Implementation | `product-ownership`'s per-ticket loop (worktree → `writing-plans` if multi-step → direct execution / `test-driven-development` → `test-verification` → `requesting-code-review` → manual gate → `finishing-a-development-branch`) | Same ticket-level gates, unchanged |
-| 6. Deploy | `deploy-readiness` — cheapest viable hosting path first (see cost rule); `security-review` before anything becomes publicly reachable (secrets, auth, exposed endpoints); `release-auditor` + `security-auditor` + `verifier` panel; smoke test on the real deploy target, not just locally | User confirms go/no-go, then the live deploy |
+| 6. Deploy | `deploy-readiness` (versioning and release workflow set up from the first deploy) — cheapest viable hosting path first (see cost rule); `security-review` before anything becomes publicly reachable (secrets, auth, exposed endpoints); `release-auditor` + `security-auditor` + `verifier` panel; smoke test on the real deploy target, not just locally | User confirms go/no-go, then the live deploy |
 | 7. Launch (only if a public launch was asked for) | `product-marketing-strategist` (+ `brand-strategist`): positioning, landing copy, launch channels; `marketing-strategist` agent drafts 2+ variants, `critic` red-teams them (`cross-verification` Mode F) | User approves everything before it is published or sent |
 
 ## Target platforms are a phase 1-2 decision
