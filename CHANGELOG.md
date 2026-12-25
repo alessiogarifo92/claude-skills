@@ -16,6 +16,7 @@ modifica alla skill.
 - orchestrating-agents 2.15.0 — a skill's `model: opus` does not apply when Claude invokes it: sonnet sessions dispatch opus agents, decision phases start on opus; new session instead of `/model` mid-conversation; one session per ticket or phase; pass `model` to built-in agents.
 - project-lifecycle 1.21.1, autonomous-workflow 1.14.4 — same correction about skills and the session model.
 - Effort medium for `implementer`, `quick-debugger`, `design-critic`, `release-auditor` (trial: go back to high if reviews find more defects).
+- New `scripts/session-budget.sh` hook: a long orchestrator/manager session tells the user at ticket closure to replace it (re-paste the setup script to register it).
 - Leaner start context: incident history moved from `CLAUDE.md` to `docs/claude-md-rationale.md`; Spotify, Vercel and Neon connectors denied (re-paste the setup script to apply in cloud sessions).
 
 ## 2026-12-23
