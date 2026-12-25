@@ -96,6 +96,11 @@ if [ -n "$dir" ] && ! grep -q 'prompt-router.sh' "$HOME/.claude/settings.json" "
   echo "prompt-router: NOT REGISTERED, so new-project and UI/UX prompts are not routed automatically. Route them yourself: a new app/project -> invoke project-lifecycle before anything else; UI/UX work -> project-lifecycle \"UI/UX work\" (UX research + at least 3 visual drafts before UI code). Tell the user in visible text to re-paste $dir/templates/cloud-setup-script.sh into the environment's Setup script (claude.ai -> environment settings); locally, merge the UserPromptSubmit entry of $dir/settings.json into ~/.claude/settings.json."
 fi
 
+# 2b'''. session-budget (a long orchestrator session tells the user to replace it) is a user-level hook too.
+if [ -n "$dir" ] && ! grep -q 'session-budget.sh' "$HOME/.claude/settings.json" "$proj_settings" 2>/dev/null; then
+  echo "session-budget: NOT REGISTERED, so long sessions are not flagged. At each ticket closure in a long orchestrator session, tell the user to open a new one; to register it, re-paste $dir/templates/cloud-setup-script.sh into the environment's Setup script."
+fi
+
 # 2c. Prompt suggestions stay on globally (user setting, never per project): turn them back on if missing or off.
 s="$HOME/.claude/settings.json"
 if [ "$(jq -r '.promptSuggestionEnabled' "$s" 2>/dev/null)" != "true" ]; then

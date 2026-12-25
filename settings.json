@@ -34,6 +34,25 @@
             "command": "for f in \"$HOME/.claude/hooks/prompt-router.sh\" /home/user/claude-skills/scripts/prompt-router.sh \"$HOME/claude-skills/scripts/prompt-router.sh\" \"$HOME/.claude-skills-repo/scripts/prompt-router.sh\"; do [ -f \"$f\" ] && exec bash \"$f\"; done; exit 0"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for f in \"$HOME/.claude/hooks/session-budget.sh\" /home/user/claude-skills/scripts/session-budget.sh \"$HOME/claude-skills/scripts/session-budget.sh\" \"$HOME/.claude-skills-repo/scripts/session-budget.sh\"; do [ -f \"$f\" ] && exec bash \"$f\"; done; exit 0"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|mcp__.*(merge_pull_request|issue_write|archive_session)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for f in \"$HOME/.claude/hooks/session-budget.sh\" /home/user/claude-skills/scripts/session-budget.sh \"$HOME/claude-skills/scripts/session-budget.sh\" \"$HOME/.claude-skills-repo/scripts/session-budget.sh\"; do [ -f \"$f\" ] && exec bash \"$f\"; done; exit 0"
+          }
+        ]
       }
     ]
   },
@@ -120,6 +139,24 @@
     },
     {
       "serverName": "claude.ai Cloudflare_Developer_Platform"
+    },
+    {
+      "serverName": "Spotify"
+    },
+    {
+      "serverName": "claude.ai Spotify"
+    },
+    {
+      "serverName": "Vercel"
+    },
+    {
+      "serverName": "claude.ai Vercel"
+    },
+    {
+      "serverName": "Neon"
+    },
+    {
+      "serverName": "claude.ai Neon"
     }
   ]
 }

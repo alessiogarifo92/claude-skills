@@ -25,7 +25,8 @@ Private skills, agents and global rules for Claude Code. Goal: run a project fro
 - `scripts/careful-guard.sh` — PreToolUse hook (Bash) for the main session, registered in each project's committed `.claude/settings.json` (the entry is in the header of `templates/session-start-hook.sh`; this repo carries it), so it is active from the first session in any container with no user step; the same command string is also in `settings.json` and the cloud setup script, and Claude Code runs an identical handler once: force-push, `reset --hard`, recursive deletes outside build/cache/temp dirs, DB wipes and Docker volume removal answer `ask`, which forces a confirmation prompt even in auto mode. `CAREFUL_GUARD_OFF=1` turns it off.
 - `scripts/model-guard.sh` — PreToolUse hook (`mcp__claude-code-remote__create_session`) for the main session, registered at user level by `templates/cloud-setup-script.sh` (locally: the entry in `settings.json`): **denies** opening a child session with no `model`, or with a non-opus model unless the prompt carries the line `SESSIONE SENZA CODICE` (`orchestrating-agents`, Code-writing rule). Fails open without python3; off switch `MODEL_GUARD_OFF=1`; extra code-capable models via `MODEL_GUARD_CODE_MODELS` (regex, default `opus`).
 - `scripts/prompt-router.sh` — UserPromptSubmit hook for the main session, registered at user level by `templates/cloud-setup-script.sh` (locally: the entry in `settings.json`): a prompt that reads as a new app/project (Italian or English) gets a line telling the session to invoke `project-lifecycle` first; a UI/UX build, redesign or "make it nicer" request gets a line pointing to its "UI/UX work" rule (UX research + at least three drafts), `impeccable` and its detector, `project-lifecycle/anti-generic-checklist.md`, and a `design-critic` pass on the built result. Never blocks; prints nothing when nothing matches. Off switch `PROMPT_ROUTER_OFF=1`.
-- Tests (CI runs them all, plus `shellcheck`): `worktree-manager/scripts/worktree_test.sh`, `scripts/agent-guard_test.sh`, `scripts/careful-guard_test.sh`, `scripts/model-guard_test.sh`, `scripts/prompt-router_test.sh`, `scripts/scripts_test.sh` (install, SessionStart hook, cloud setup, release workflow).
+- `scripts/session-budget.sh` — UserPromptSubmit and PostToolUse hook for the main session: past 200K of context or 100M tokens re-read from cache, the session tells the user at ticket closure to replace it, with a handover.
+- Tests (CI runs them all, plus `shellcheck`): `worktree-manager/scripts/worktree_test.sh`, `scripts/agent-guard_test.sh`, `scripts/careful-guard_test.sh`, `scripts/model-guard_test.sh`, `scripts/prompt-router_test.sh`, `scripts/session-budget_test.sh`, `scripts/scripts_test.sh` (install, SessionStart hook, cloud setup, release workflow).
 - `scripts/validate.py` — consistency check (CI runs it); `scripts/install.sh` — link into `~/.claude`; `scripts/install-design-skills.sh` — link the external design skills (`impeccable`, a subset of Emil Kowalski's) at pinned commits.
 - `CHANGELOG.md` — one line per skill change, same commit as the change.
 
@@ -52,7 +53,7 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 |---|---|---|---|
 | `api-design` | 1.0.2 | sonnet | high |
 | `architecture-review` | 1.1.1 | opus | high |
-| `autonomous-workflow` | 1.14.3 | main | high |
+| `autonomous-workflow` | 1.14.4 | main | high |
 | `brainstorming` | 1.3.1 | opus | high |
 | `brand-strategist` | 1.1.2 | opus | medium |
 | `cross-verification` | 1.1.5 | opus | high |
@@ -69,11 +70,11 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `laravel-architecture` | 1.3.3 | main | high |
 | `market-analyst` | 1.0.3 | sonnet | medium |
 | `multi-agent-brainstorm` | 1.4.0 | main | high |
-| `orchestrating-agents` | 2.14.0 | main | high |
+| `orchestrating-agents` | 2.15.0 | main | high |
 | `principal-engineering-core` | 1.2.0 | opus | high |
 | `product-marketing-strategist` | 1.1.1 | opus | medium |
 | `product-ownership` | 1.29.0 | sonnet | medium |
-| `project-lifecycle` | 1.21.0 | main | high |
+| `project-lifecycle` | 1.21.1 | main | high |
 | `python-backend` | 1.0.3 | main | high |
 | `receiving-code-review` | 1.1.0 | opus | medium |
 | `refactoring-strategy` | 1.0.1 | sonnet | high |
@@ -94,13 +95,13 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `Explore` | haiku | low | — | Read-only search agent for broad fan-out searches |
 | `architect` | opus | high | `principal-engineering-core`, `architecture-review` | Read-only design agent |
 | `critic` | opus | high | — | Adversarial critic |
-| `design-critic` | opus | high | — | Read-only design critic for built UI |
+| `design-critic` | opus | medium | — | Read-only design critic for built UI |
 | `github-ops` | haiku | low | — | Runs mechanical git/GitHub operations |
-| `implementer` | opus | high | `test-driven-development`, `test-verification` | Implements one clearly scoped feature or code change with tests |
+| `implementer` | opus | medium | `test-driven-development`, `test-verification` | Implements one clearly scoped feature or code change with tests |
 | `marketing-strategist` | opus | medium | `product-marketing-strategist`, `brand-strategist` | Drafts and critiques positioning, landing/home copy, launch plans, release notes and SEO titles/meta for a pro |
-| `quick-debugger` | opus | high | `debugging-workflow` | Finds and fixes a localized bug with a clear symptom |
+| `quick-debugger` | opus | medium | `debugging-workflow` | Finds and fixes a localized bug with a clear symptom |
 | `refactor-optimizer` | opus | medium | `refactoring-strategy` | Simplifies working code without changing behavior |
-| `release-auditor` | sonnet | high | `security-review` | Read-only pre-deploy auditor |
+| `release-auditor` | sonnet | medium | `security-review` | Read-only pre-deploy auditor |
 | `researcher` | sonnet | medium | — | Research agent for gathering facts from documentation, web sources, and the codebase |
 | `reviewer` | opus | high | — | Read-only code reviewer |
 | `security-auditor` | opus | high | `security-review` | Read-only security reviewer |

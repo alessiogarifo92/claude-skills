@@ -3,7 +3,7 @@ name: design-critic
 description: Read-only design critic for built UI — screenshots up to 3 named screens of a running app at phone and desktop width, runs the impeccable detector, scores them against project-lifecycle/anti-generic-checklist.md and the project's DESIGN.md, and returns at most 10 ranked, concrete fixes. Use for a new screen, a redesign or an explicit "make it nicer" request, after the implementer's own checks; a small tweak gets the detector only. Never edits files.
 model: opus
 tools: Read, Glob, Grep, Bash
-effort: high
+effort: medium
 hooks:
   PreToolUse:
     - matcher: Bash
