@@ -52,7 +52,7 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 |---|---|---|---|
 | `api-design` | 1.0.2 | sonnet | high |
 | `architecture-review` | 1.1.1 | opus | high |
-| `autonomous-workflow` | 1.14.3 | main | high |
+| `autonomous-workflow` | 1.14.4 | main | high |
 | `brainstorming` | 1.3.1 | opus | high |
 | `brand-strategist` | 1.1.2 | opus | medium |
 | `cross-verification` | 1.1.5 | opus | high |
@@ -69,11 +69,11 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `laravel-architecture` | 1.3.3 | main | high |
 | `market-analyst` | 1.0.3 | sonnet | medium |
 | `multi-agent-brainstorm` | 1.4.0 | main | high |
-| `orchestrating-agents` | 2.14.0 | main | high |
+| `orchestrating-agents` | 2.15.0 | main | high |
 | `principal-engineering-core` | 1.2.0 | opus | high |
 | `product-marketing-strategist` | 1.1.1 | opus | medium |
 | `product-ownership` | 1.29.0 | sonnet | medium |
-| `project-lifecycle` | 1.21.0 | main | high |
+| `project-lifecycle` | 1.21.1 | main | high |
 | `python-backend` | 1.0.3 | main | high |
 | `receiving-code-review` | 1.1.0 | opus | medium |
 | `refactoring-strategy` | 1.0.1 | sonnet | high |
@@ -94,13 +94,13 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `Explore` | haiku | low | — | Read-only search agent for broad fan-out searches |
 | `architect` | opus | high | `principal-engineering-core`, `architecture-review` | Read-only design agent |
 | `critic` | opus | high | — | Adversarial critic |
-| `design-critic` | opus | high | — | Read-only design critic for built UI |
+| `design-critic` | opus | medium | — | Read-only design critic for built UI |
 | `github-ops` | haiku | low | — | Runs mechanical git/GitHub operations |
-| `implementer` | opus | high | `test-driven-development`, `test-verification` | Implements one clearly scoped feature or code change with tests |
+| `implementer` | opus | medium | `test-driven-development`, `test-verification` | Implements one clearly scoped feature or code change with tests |
 | `marketing-strategist` | opus | medium | `product-marketing-strategist`, `brand-strategist` | Drafts and critiques positioning, landing/home copy, launch plans, release notes and SEO titles/meta for a pro |
-| `quick-debugger` | opus | high | `debugging-workflow` | Finds and fixes a localized bug with a clear symptom |
+| `quick-debugger` | opus | medium | `debugging-workflow` | Finds and fixes a localized bug with a clear symptom |
 | `refactor-optimizer` | opus | medium | `refactoring-strategy` | Simplifies working code without changing behavior |
-| `release-auditor` | sonnet | high | `security-review` | Read-only pre-deploy auditor |
+| `release-auditor` | sonnet | medium | `security-review` | Read-only pre-deploy auditor |
 | `researcher` | sonnet | medium | — | Research agent for gathering facts from documentation, web sources, and the codebase |
 | `reviewer` | opus | high | — | Read-only code reviewer |
 | `security-auditor` | opus | high | `security-review` | Read-only security reviewer |

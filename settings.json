@@ -120,6 +120,24 @@
     },
     {
       "serverName": "claude.ai Cloudflare_Developer_Platform"
+    },
+    {
+      "serverName": "Spotify"
+    },
+    {
+      "serverName": "claude.ai Spotify"
+    },
+    {
+      "serverName": "Vercel"
+    },
+    {
+      "serverName": "claude.ai Vercel"
+    },
+    {
+      "serverName": "Neon"
+    },
+    {
+      "serverName": "claude.ai Neon"
     }
   ]
 }

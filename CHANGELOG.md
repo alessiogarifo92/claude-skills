@@ -12,6 +12,12 @@ Regole di bump:
 Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
+## 2026-12-25
+- orchestrating-agents 2.15.0 — a skill's `model: opus` does not apply when Claude invokes it: sonnet sessions dispatch opus agents, decision phases start on opus; new session instead of `/model` mid-conversation; one session per ticket or phase; pass `model` to built-in agents.
+- project-lifecycle 1.21.1, autonomous-workflow 1.14.4 — same correction about skills and the session model.
+- Effort medium for `implementer`, `quick-debugger`, `design-critic`, `release-auditor` (trial: go back to high if reviews find more defects).
+- Leaner start context: incident history moved from `CLAUDE.md` to `docs/claude-md-rationale.md`; Spotify, Vercel and Neon connectors denied (re-paste the setup script to apply in cloud sessions).
+
 ## 2026-12-23
 - deploy-readiness 1.8.1 — the automatic web-app release also covers projects whose deploy is started by hand.
 - Every app is versioned and released, at the user's request: global `CLAUDE.md` new section; deploy-readiness 1.8.0 "Versioning and releases" (web apps tagged and released after each deploy without asking, mobile on request, version visible in the app, existing projects adopt it at their next deploying ticket); product-ownership 1.29.0 and project-lifecycle 1.21.0 point to it; `templates/release-workflow.yml` header.

@@ -44,7 +44,8 @@ deny='["Booking.com", "claude.ai Booking.com", "eDreams", "claude.ai eDreams", "
  "Google Compute Engine", "claude.ai Google Compute Engine", "Postman", "claude.ai Postman",
  "Cloudflare Developer Platform", "claude.ai Cloudflare Developer Platform", "Booking_com", "claude.ai Booking_com",
  "Google_Compute_Engine", "claude.ai Google_Compute_Engine",
- "Cloudflare_Developer_Platform", "claude.ai Cloudflare_Developer_Platform"]'
+ "Cloudflare_Developer_Platform", "claude.ai Cloudflare_Developer_Platform",
+ "Spotify", "claude.ai Spotify", "Vercel", "claude.ai Vercel", "Neon", "claude.ai Neon"]'
 # Sessions opened with create_session get claude.ai connectors named by their account ID (a UUID), not by name:
 # list those IDs here, in the environment's own copy only (they identify the user's account; never commit them).
 deny_extra='[]'
