@@ -30,6 +30,9 @@ Widely reported in community write-ups and design threads, not from a controlled
 - [ ] Lorem ipsum or generic copy ("Welcome to your dashboard", "Unlock your potential").
 - [ ] No real imagery: no product photos, covers, avatars or illustrations where the content has them.
 - [ ] The big-number hero metric template.
+- [ ] The second-generation default: cream or "paper" ground, high-contrast serif display, terracotta or signal-red accent. Also near-black with one neon accent, and hairline broadsheet with tracked mono labels (impeccable `reference/new-work.md`).
+- [ ] The default app skeleton with no reason for it: title bar, list of rounded cards, one full-width button or FAB, bottom tabs, bottom sheet.
+- [ ] Looks like an app already in `design-portfolio.json`.
 
 ## 5. Name the signature and the reference
 Every draft states, in one line each: its **single signature element** (the one thing someone would remember it by) and the **real-world reference it learns from** (a named product, publication, place or object, with a link or screenshot), plus what it takes from it. A draft that cannot name both has not decided anything yet.

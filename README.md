@@ -27,6 +27,7 @@ Private skills, agents and global rules for Claude Code. Goal: run a project fro
 - `scripts/prompt-router.sh` — UserPromptSubmit hook for the main session, registered at user level by `templates/cloud-setup-script.sh` (locally: the entry in `settings.json`): a prompt that reads as a new app/project (Italian or English) gets a line telling the session to invoke `project-lifecycle` first; a UI/UX build, redesign or "make it nicer" request gets a line pointing to its "UI/UX work" rule (UX research + at least three drafts), `impeccable` and its detector, `project-lifecycle/anti-generic-checklist.md`, and a `design-critic` pass on the built result. Never blocks; prints nothing when nothing matches. Off switch `PROMPT_ROUTER_OFF=1`.
 - `scripts/session-budget.sh` — UserPromptSubmit and PostToolUse hook for the main session: past 200K of context or 100M tokens re-read from cache, the session tells the user at ticket closure to replace it, with a handover.
 - Tests (CI runs them all, plus `shellcheck`): `worktree-manager/scripts/worktree_test.sh`, `scripts/agent-guard_test.sh`, `scripts/careful-guard_test.sh`, `scripts/model-guard_test.sh`, `scripts/prompt-router_test.sh`, `scripts/session-budget_test.sh`, `scripts/scripts_test.sh` (install, SessionStart hook, cloud setup, release workflow).
+- `project-lifecycle/design-distinct.py` + `design-portfolio.json` — phase 3.5 check that UI drafts differ from each other and from the looks already shipped.
 - `scripts/validate.py` — consistency check (CI runs it); `scripts/install.sh` — link into `~/.claude`; `scripts/install-design-skills.sh` — link the external design skills (`impeccable`, a subset of Emil Kowalski's) at pinned commits.
 - `CHANGELOG.md` — one line per skill change, same commit as the change.
 
@@ -74,7 +75,7 @@ Policy: **opus** where judgment is expensive and no test catches the error (arch
 | `principal-engineering-core` | 1.2.0 | opus | high |
 | `product-marketing-strategist` | 1.1.1 | opus | medium |
 | `product-ownership` | 1.29.0 | sonnet | medium |
-| `project-lifecycle` | 1.21.1 | main | high |
+| `project-lifecycle` | 1.22.0 | main | high |
 | `python-backend` | 1.0.3 | main | high |
 | `receiving-code-review` | 1.1.0 | opus | medium |
 | `refactoring-strategy` | 1.0.1 | sonnet | high |
