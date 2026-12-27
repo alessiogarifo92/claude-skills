@@ -12,6 +12,9 @@ Regole di bump:
 Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
+## 2026-12-27
+- project-lifecycle 1.22.0 — apps looked alike, at the user's request: new step 1a (read what already shipped and impeccable's default looks), the look comes from outside the app category, drafts forced apart and checked by new `project-lifecycle/design-distinct.py` against `design-portfolio.json`, real imagery required, every pick appended to the portfolio; anti-generic checklist adds the cream/serif/terracotta look and the default app skeleton; `design-critic` compares with the portfolio.
+
 ## 2026-12-25
 - orchestrating-agents 2.15.0 — a skill's `model: opus` does not apply when Claude invokes it: sonnet sessions dispatch opus agents, decision phases start on opus; new session instead of `/model` mid-conversation; one session per ticket or phase; pass `model` to built-in agents.
 - project-lifecycle 1.21.1, autonomous-workflow 1.14.4 — same correction about skills and the session model.

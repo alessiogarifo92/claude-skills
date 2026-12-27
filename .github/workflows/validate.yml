@@ -19,3 +19,4 @@ jobs:
       - run: bash scripts/prompt-router_test.sh
       - run: bash scripts/session-budget_test.sh
       - run: bash scripts/scripts_test.sh
+      - run: bash scripts/design-distinct_test.sh
