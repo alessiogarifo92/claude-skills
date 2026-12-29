@@ -1,7 +1,7 @@
 ---
 name: product-marketing-strategist
 description: Use when writing or reviewing landing/home copy, positioning a product or feature for an audience, planning a launch or announcement (Product Hunt, Reddit, communities, blog, email), writing user-facing release notes or changelogs, improving SEO titles and meta descriptions, or turning a README into something that converts visitors into users
-version: 1.1.1
+version: 1.2.0
 model: opus
 effort: medium
 ---
@@ -26,6 +26,7 @@ Connect a specific product or feature to a specific audience at a specific momen
 ## Check
 - Landing/home: headline states the benefit in the reader's words, one primary CTA, proof visible without scrolling far
 - SEO: title and meta description carry the terms the audience actually searches, per page and per locale
+- Technical SEO, on a public site (check the served HTML, not only the source): important pages return 200, are not `noindex` or blocked in `robots.txt`, and carry their content without waiting on client JS; one self-referencing canonical per page; the sitemap lists only canonical, indexable URLs; each locale has its own URL with reciprocal `hreflang`; one clear `h1`; structured data only for content visible on the page; preview and staging hosts kept out of the index. Fix these before polishing copy
 - Launch plan: right channels for the audience, message adapted per channel (a subreddit post is not a blog post), timing and follow-up
 - Announcement/release notes: user-visible change first, upgrade/try-it path stated
 - Empty states and onboarding copy pitch the next action, not apologize

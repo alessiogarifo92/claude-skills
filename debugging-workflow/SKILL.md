@@ -1,7 +1,7 @@
 ---
 name: debugging-workflow
 description: Use when investigating a regression, an unexplained failure, or a production incident and need a structured, evidence-first reproduction-to-root-cause process
-version: 1.0.3
+version: 1.1.0
 ---
 
 # Debugging Workflow
@@ -37,6 +37,14 @@ Debug systematically and evidence-first.
 - authorization oversight
 - lifecycle or timing issue
 - query behavior difference
+
+## When a control "does nothing" and every function looks right
+Each call works alone, but together they cancel out. Trace the whole click, not the functions one by one:
+1. For the shared state involved (store, context, reactive object), list what each action sets and what it **resets** as a side effect.
+2. Walk the handler in order, writing the state after each call, including watchers and effects that fire because of it.
+3. Compare the final state with what the label promises.
+
+Look for: a later call undoing an earlier one (`openCompose()` then `selectThread(null)`, which closes compose), async responses landing in the wrong order, a stale closure, an effect or watcher resetting the value, a condition never true at that point, a handler that validates but never saves. The regression test asserts the final state after the full click. After changing a shared action, check every caller.
 
 ## Output
 - Reproduction

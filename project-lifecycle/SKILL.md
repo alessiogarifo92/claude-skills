@@ -1,7 +1,7 @@
 ---
 name: project-lifecycle
 description: Use when starting a new application or project from scratch (in any language — "nuovo progetto", "creami un'app", "facciamo un sito"), or evaluating one end to end, or when UI/UX for an app is about to be built or redesigned and no direction was picked from several drafts yet, or adding a new platform (iOS, Android, an installable PWA) to an app that already ships — from initial idea through tool/stack and cost decisions, architecture, breaking the work into tickets, implementation, and deploy — with the user steering each phase (when unattended, `autonomous-workflow` conducts it) — not for a single scoped ticket already in flight
-version: 1.22.0
+version: 1.22.1
 ---
 
 # Project Lifecycle
@@ -83,7 +83,7 @@ Before drawing anything, research how the best products in this category solve t
 ### Step 2 — Pick where the aesthetic direction comes from
 | Situation | Source of the direction |
 |---|---|
-| The user handed over a reference site ("make it feel like X") | `taste` (external, `senlindesign/taste-skill`) on that URL → `{domain}.md` + `{domain}.json`, concrete tokens plus Trigger→Decision→Reason→Evidence trade-offs, becomes the brief. Needs Playwright MCP installed at **user** scope (`claude mcp add playwright -s user -- npx -y @playwright/mcp@latest --isolated`), never in a committed `.mcp.json` — see the global CLAUDE.md rule on `.mcp.json` in remote sessions. |
+| The user handed over a reference site ("make it feel like X") | `taste` (external, `senlindesign/taste-skill`) on that URL → `{domain}.md` + `{domain}.json`, concrete tokens plus Trigger→Decision→Reason→Evidence trade-offs, becomes the brief. Needs Playwright MCP installed at **user** scope (`claude mcp add playwright -s user -- npx -y @playwright/mcp@<reviewed version> --isolated`, pinned, not `@latest`), never in a committed `.mcp.json` — see the global CLAUDE.md rule on `.mcp.json` in remote sessions. |
 | Greenfield: no reference, no established brand | `impeccable` (external, `pbakaus/impeccable`; it extends Anthropic's `frontend-design` and replaces it here) → `/impeccable init` writes `PRODUCT.md`: seed it from the phase 1-3 decisions in `docs/decisions.md` instead of re-interviewing the user, then `/impeccable shape` per surface. It picks a *mode* per surface (Persuade for landing/pricing, Operate for app UI, Read for docs), which keeps an app shell from being styled like a landing page. Each direction still ends as palette (4-6 named hex), 2+ typeface roles, a layout concept, one signature element. |
 | `taste` or `design` not in the Skill list | They are not installed by `scripts/install-design-skills.sh`, so they are often absent: use `impeccable` for the direction in every situation above (a reference site the user named goes into its brief as a pinned direction, with its step-1b screenshots, instead of `taste`), and an HTML design artifact or canvas for the drafts (step 3) instead of `design`. Say which route was taken. |
 | Existing product whose design system or brand is already decided | Its tokens are the constraint and `brand-strategist` owns them. Run `/impeccable document` to write the incumbent system into `DESIGN.md` first; impeccable's own rule "the brief wins, refinement preserves" keeps it inside those tokens. Explore *within* them — layout, density, hierarchy — not around them. (Plain `frontend-design` stays skipped here: its "take one real aesthetic risk" fights "one visual language per product".) |

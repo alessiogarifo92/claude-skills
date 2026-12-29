@@ -12,6 +12,17 @@ Regole di bump:
 Il bump di versione e la riga di changelog vanno nello stesso commit della
 modifica alla skill.
 
+## 2026-12-29
+Ideas picked from a review of `affaan-m/ECC` (MIT) and rewritten for this repo, at the user's request; the plugin itself is not adopted (context cost, hooks and rules that conflict with ours).
+- `careful-guard.sh` also asks before a command that skips the git hooks: `--no-verify`, `git commit -n`, `core.hooksPath`; a commit message that only mentions the flag passes. Tests added.
+- `reviewer` agent: named list of silent failures to hunt.
+- test-verification 1.16.0 — fix the code, not the check: no loosening lint, type, formatter or coverage config to go green.
+- security-review 1.3.0 — new sections on dependencies/supply chain and on AI features (prompt injection, tool abuse).
+- deploy-readiness 1.9.0 — step 2e, the audit before a private repo goes public.
+- debugging-workflow 1.1.0 — tracing a control that "does nothing" because calls on shared state cancel out.
+- product-marketing-strategist 1.2.0 — technical SEO check.
+- project-lifecycle 1.22.1 — Playwright MCP pinned instead of `@latest`.
+
 ## 2026-12-27
 - project-lifecycle 1.22.0 — apps looked alike, at the user's request: new step 1a (read what already shipped and impeccable's default looks), the look comes from outside the app category, drafts forced apart and checked by new `project-lifecycle/design-distinct.py` against `design-portfolio.json`, real imagery required, every pick appended to the portfolio; anti-generic checklist adds the cream/serif/terracotta look and the default app skeleton; `design-critic` compares with the portfolio.
 

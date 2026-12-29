@@ -4,6 +4,8 @@
 # The destructive operations that autonomous-workflow and CLAUDE.md call hard gates (force-push, history resets,
 # recursive deletes, DB wipes, volume removal) were prose only; this answers "ask" for them, which forces a
 # permission prompt even in auto mode (and is denied, with the reason shown to Claude, in a -p run nobody watches).
+# It also asks before a command that skips the git hooks (--no-verify, commit -n, core.hooksPath): agents reach for it to
+# get past a failing check. A bypass hidden in a quoted sub-shell (bash -c "...") is not seen.
 # It never blocks outright and never approves: everything else falls through to the normal permission flow.
 # Off switch for a session that genuinely needs it: CAREFUL_GUARD_OFF=1 in the environment.
 set -u
@@ -14,8 +16,8 @@ input="$(cat)"
 cmd="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("tool_input",{}).get("command",""))' <<<"$input" 2>/dev/null)" || cmd="$input"
 [ -n "$cmd" ] || cmd="$input"
 
-ask() {
-  local reason="careful-guard: $1 is a destructive operation (a hard gate). Confirm only if you asked for it; on a shared database first check that no other ticket is 'in progress'."
+ask() { # ask <what> [reason]
+  local reason="careful-guard: $1 ${2:-is a destructive operation (a hard gate). Confirm only if you asked for it; on a shared database first check that no other ticket is 'in progress'.}"
   reason="${reason//\\/\\\\}"; reason="${reason//\"/\\\"}"
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"%s"}}\n' "$reason"
   exit 0
@@ -51,6 +53,25 @@ check_rm() { # check_rm <segment words...>
 # A command word starts at the line start or after a non-word char (also ':' in the raw-JSON fallback).
 B='(^|[^[:alnum:]_.-])'
 sql_client="${B}(psql|mysql|mariadb|sqlite3|sqlcmd|mongosh|clickhouse-client|duckdb)[[:space:]]"
+
+# Hook bypass. Checked on the command without its quoted text, so a commit message that mentions the flag does not ask:
+# one-word quotes are unwrapped, quotes holding spaces are dropped. (Raw-JSON fallback: quotes are the JSON's, keep the text.)
+bypass="skips the git hooks (pre-commit/pre-push checks). Fix what the hook reports instead; confirm only if you asked to skip it."
+if [ "$cmd" = "$input" ]; then plain="${cmd//\"/ }"; else
+  plain="${cmd//\\$'\n'/ }"; plain="${plain//\\\"/}"
+  plain="$(tr '\n' '\001' <<<"$plain" | sed -E "s/\"([^\"[:space:]]*)\"/\1/g; s/\"[^\"]*\"/ /g; s/'([^'[:space:]]*)'/\1/g; s/'[^']*'/ /g" | tr '\001' '\n')"
+fi
+shopt -s nocasematch
+while IFS= read -r seg; do
+  s=" $seg "
+  [[ "$s" =~ ${B}git[[:space:]] ]] || continue
+  [[ "$s" =~ [[:space:]]--no-veri[a-z]*[[:space:]] ]] && ask "git --no-verify" "$bypass"
+  # -n means --no-verify for commit only; a letter that takes a value (-m, -F, -C...) ends the cluster
+  [[ "$s" =~ ${B}git[[:space:]](.*[[:space:]])?commit[[:space:]](.*[[:space:]])?-[aeiopqsvz]*n[a-z]*[[:space:]] ]] && ask "git commit -n" "$bypass"
+  [[ "$s" =~ [[:space:]](-c|--config-env)[[:space:]=]*core\.hookspath= ]] && ask "git -c core.hooksPath" "$bypass"
+  [[ "$s" =~ [[:space:]]config[[:space:]].*core\.hookspath[[:space:]]+[^[:space:]0-9\>] ]] && ask "git config core.hooksPath" "$bypass"
+done < <(printf '%s\n' "$plain" | sed -E 's/(\&\&|\|\||;|\|)/\n/g')
+shopt -u nocasematch
 
 # One segment per simple command: split on ; && || | and newlines.
 segments="$(printf '%s\n' "$cmd" | tr -d '\\' | sed -E 's/(\&\&|\|\||;|\|)/\n/g')"

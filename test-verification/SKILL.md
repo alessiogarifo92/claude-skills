@@ -1,7 +1,7 @@
 ---
 name: test-verification
 description: Use when deciding what to run to verify a code change - choosing the narrowest meaningful set of tests, lint, type checks, or manual smoke checks for backend, frontend, mobile app, database, or API changes - and before claiming any change is done, fixed, or passing
-version: 1.15.0
+version: 1.16.0
 ---
 
 # Test Verification
@@ -42,6 +42,7 @@ Playwright and the manual handoff prove the feature works end to end on a real s
 - Prefer regression tests for bug fixes.
 - Do not run the entire suite unless the change size justifies it.
 - State clearly what remains unverified.
+- **Fix the code, not the check.** A red lint, type check, formatter or hook is never turned green by loosening its config (rule off, `strict` lowered, wider ignore list, lower coverage threshold), by a blanket `eslint-disable`/`@ts-ignore`/`phpstan-ignore`, or by `git commit --no-verify`. When the rule itself is wrong for the project, that is a separate change: say which rule and why, get the user's OK, and give it its own commit. A one-line suppression of a proven false positive is fine with the reason next to it.
 - **Never skip a planned check to save tokens.** Every check the ticket, its spec or the project's protocol calls for (unit, e2e, browser, design pass, playtest agents, device check) runs before the work is reported done. Cost is managed by *sizing* the check — the narrowest test set, tools before LLM agents, fewer agents, one pack each, screenshots only when the screen has settled — never by dropping it. A check that genuinely cannot run (missing hardware, a hard usage limit) is a blocker raised *before* asking for the merge OK, with the ticket left open, and the user decides; it is never a footnote in the handoff. "State what remains unverified" covers what was impossible to verify, not what was cheaper to skip. (**Why:** on mix-splash #174 a child session skipped the P09/P16 playtest agents "to save tokens" and the gap surfaced only after the merge.)
 
 ## By change type
