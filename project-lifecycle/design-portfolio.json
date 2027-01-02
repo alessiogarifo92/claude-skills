@@ -6,6 +6,7 @@
     {"date": "2026-12-09", "ground": "#ffffff", "accent": "#4338ca", "display": "Plus Jakarta Sans", "body": "Plus Jakarta Sans", "nav": "top-tabs"},
     {"date": "2026-12-15", "ground": "#f6f1e7", "accent": "#b5532f", "display": "Fraunces", "body": "Inter", "nav": "bottom-tabs"},
     {"date": "2026-12-24", "ground": "#ffffff", "accent": "#ad420c", "display": "Gloock", "body": "Source Sans 3", "nav": "header-links"},
-    {"date": "2026-12-26", "ground": "#33415c", "accent": "#a63d1f", "display": "Gabarito", "body": "Atkinson Hyperlegible", "nav": "bottom-tabs"}
+    {"date": "2026-12-26", "ground": "#33415c", "accent": "#a63d1f", "display": "Gabarito", "body": "Atkinson Hyperlegible", "nav": "bottom-tabs"},
+    {"date": "2027-01-02", "ground": "#8fb5a3", "accent": "#f2a900", "display": "Barlow Condensed", "body": "B612", "nav": "single-screen"}
   ]
 }
